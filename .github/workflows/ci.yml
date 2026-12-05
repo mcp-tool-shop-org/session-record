@@ -78,7 +78,7 @@ jobs:
 
       - name: Check the Atlas map
         if: matrix.python-version == '3.11'
-        run: npx --yes @dogfood-lab/atlas@1.26.0 check
+        run: npx --yes @dogfood-lab/atlas@1.28.0 check
 
   codecov:
     name: Codecov
