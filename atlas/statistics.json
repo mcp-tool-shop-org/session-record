@@ -118,8 +118,8 @@
         "path": "SHIP_GATE.md"
       },
       {
-        "commits": 3,
-        "lines": 95,
+        "commits": 4,
+        "lines": 103,
         "path": "atlas/README.md"
       },
       {
@@ -128,18 +128,18 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 3,
-        "lines": 205,
+        "commits": 4,
+        "lines": 226,
         "path": "atlas/page.json"
       },
       {
-        "commits": 3,
-        "lines": 321,
+        "commits": 4,
+        "lines": 355,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 3,
-        "lines": 2098,
+        "commits": 4,
+        "lines": 2102,
         "path": "atlas/structure.json"
       },
       {
@@ -213,9 +213,17 @@
     "level": "low",
     "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
   },
-  "generatedAt": "2026-11-11T22:40:50.736Z",
+  "generatedAt": "2026-12-05T18:22:09.540Z",
   "generatedFrom": {
-    "commit": "acaa581cc9c64a6c876189cce10432cdc687462d"
+    "commit": "5b7b0ef91e76b9dcaaf6e70b325b8a1efbf30d0f"
+  },
+  "packageImports": {
+    "filesWithLeftOutImports": 0,
+    "importSitesNotPackageNames": 0,
+    "importSitesPackageInternal": 0,
+    "importSitesResolvedInRepository": 0,
+    "namesLeftOut": {},
+    "namesLeftOutOmitted": 0
   },
   "pairs": [],
   "parameters": {
@@ -228,16 +236,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "both",
-    "headDate": "2026-10-14T16:48:01-07:00",
+    "headDate": "2026-11-12T03:42:26-05:00",
     "inScopeFiles": 26,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 10,
+    "qualifyingCommits": 11,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-04-17T23:48:01.000Z",
+    "since": "2026-05-16T08:42:26.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

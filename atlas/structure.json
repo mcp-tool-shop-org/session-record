@@ -9,7 +9,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "70ab2d24350f9be482e63b8dbde1cf6da53a454f461f382ea3233da152db2daf",
+          "hash": "a4c4d93e7908888d29f5d7d0db5b6da523d0e5e68e04144f3f57de11bf2e2fcc",
           "path": ".github/workflows/ci.yml"
         }
       ],
@@ -1690,6 +1690,7 @@
             "src/session_record/store.py"
           ],
           "path": "tests/test_callback.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -1717,6 +1718,7 @@
             "src/session_record/store.py"
           ],
           "path": "tests/test_cli.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -1738,6 +1740,7 @@
             "src/session_record/store.py"
           ],
           "path": "tests/test_grok.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -1762,6 +1765,7 @@
             "src/session_record/store.py"
           ],
           "path": "tests/test_store.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -1778,6 +1782,7 @@
             "src/session_record/store.py"
           ],
           "path": "tests/test_validation.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         }
       ],
@@ -2045,9 +2050,9 @@
       "to": "src"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "acaa581cc9c64a6c876189cce10432cdc687462d",
+    "commit": "5b7b0ef91e76b9dcaaf6e70b325b8a1efbf30d0f",
     "tracked": 21
   },
   "landings": [
@@ -2075,6 +2080,7 @@
     }
   ],
   "overlaps": [],
+  "packageFacts": 1,
   "submodules": [],
   "symlinks": [],
   "testFiles": 5,
