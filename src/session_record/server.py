@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any
 
 from mcp.server.mcpserver import MCPServer
+from mcp.types import ToolAnnotations
 
 from session_record.grok import file_grok_transcript
 from session_record.store import REFER_PAGE, RecordError, RecordStore
@@ -35,6 +36,44 @@ error code, a tool name). Open the address with record_refer.
 """,
 )
 
+# Behavior hints, audited against each handler and the helpers it reaches.
+#
+# The whole store is one local SQLite file, and record_handoff only reads a
+# local transcript file from disk; no handler opens a network connection or
+# spawns a subprocess (grok.py parses local JSON, it never calls a remote Grok
+# API). So open_world_hint is False on all seven tools.
+#
+# Only the search/inspect tools are read-only: record_map, record_refer,
+# record_find, and record_list issue SELECTs and never write a record (the
+# lazy CREATE TABLE IF NOT EXISTS bootstrap mutates no session data). Those
+# four are read_only_hint=True, non-destructive, and idempotent.
+#
+# record_file, record_section, and record_handoff write records, so they are
+# read_only_hint=False. record_file and record_handoff can overwrite an
+# existing session when replace=True (a delete-and-replace), so they are
+# destructive_hint=True; record_section only inserts a new section, so it is
+# additive (destructive_hint=False). None of the writers are idempotent:
+# re-filing stamps a fresh filed_at, and a repeated section raises instead of
+# being a no-op.
+_FILE_HINTS = ToolAnnotations(
+    read_only_hint=False,
+    destructive_hint=True,
+    idempotent_hint=False,
+    open_world_hint=False,
+)
+_SECTION_HINTS = ToolAnnotations(
+    read_only_hint=False,
+    destructive_hint=False,
+    idempotent_hint=False,
+    open_world_hint=False,
+)
+_READ_HINTS = ToolAnnotations(
+    read_only_hint=True,
+    destructive_hint=False,
+    idempotent_hint=True,
+    open_world_hint=False,
+)
+
 _store: RecordStore | None = None
 
 
@@ -60,7 +99,7 @@ def _call(action) -> dict[str, Any]:
         return exc.to_dict()
 
 
-@mcp.tool()
+@mcp.tool(annotations=_FILE_HINTS)
 def record_file(
     session_id: str,
     title: str,
@@ -93,7 +132,7 @@ def record_file(
     )
 
 
-@mcp.tool()
+@mcp.tool(annotations=_SECTION_HINTS)
 def record_section(
     session_id: str,
     slug: str,
@@ -119,7 +158,7 @@ def record_section(
     )
 
 
-@mcp.tool()
+@mcp.tool(annotations=_READ_HINTS)
 def record_map(
     session_id: str,
     outline_offset: int = 0,
@@ -141,7 +180,7 @@ def record_map(
     )
 
 
-@mcp.tool()
+@mcp.tool(annotations=_READ_HINTS)
 def record_refer(address: str, offset: int = 0, limit: int = REFER_PAGE) -> dict[str, Any]:
     """Return one addressed part of the record.
 
@@ -152,7 +191,7 @@ def record_refer(address: str, offset: int = 0, limit: int = REFER_PAGE) -> dict
     return _call(lambda: get_store().refer(address, offset=offset, limit=limit))
 
 
-@mcp.tool()
+@mcp.tool(annotations=_FILE_HINTS)
 def record_handoff(
     session_id: str,
     title: str,
@@ -185,7 +224,7 @@ def record_handoff(
     )
 
 
-@mcp.tool()
+@mcp.tool(annotations=_READ_HINTS)
 def record_find(query: str, project: str = "", limit: int = 10, offset: int = 0) -> dict[str, Any]:
     """Find addresses that contain an exact string.
 
@@ -203,7 +242,7 @@ def record_find(query: str, project: str = "", limit: int = 10, offset: int = 0)
     )
 
 
-@mcp.tool()
+@mcp.tool(annotations=_READ_HINTS)
 def record_list(project: str = "", limit: int = 50, offset: int = 0) -> dict[str, Any]:
     """List filed sessions, newest first.
 
