@@ -1,5 +1,7 @@
 # session-record
 
+[![M8ven Score](https://m8ven.ai/badge/mcp/mcp-tool-shop-org/session-record)](https://m8ven.ai/mcp/mcp-tool-shop-org/session-record?s=readme)
+
 Store a session as a record a later turn can refer to.
 
 When a context window fills, what usually remains is a summary. session-record keeps the session itself: the turns, verbatim, plus named sections for the decisions, files, and open items. The map is a table of contents. Referring to an address returns that one part.
