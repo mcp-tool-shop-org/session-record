@@ -2,6 +2,7 @@
 
 [![M8ven Score](https://m8ven.ai/badge/mcp/mcp-tool-shop-org/session-record)](https://m8ven.ai/mcp/mcp-tool-shop-org/session-record?s=readme)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/mcp-tool-shop-org/session-record/badge)](https://scorecard.dev/viewer/?uri=github.com/mcp-tool-shop-org/session-record)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17740/badge)](https://www.bestpractices.dev/projects/17740)
 
 Store a session as a record a later turn can refer to.
 
