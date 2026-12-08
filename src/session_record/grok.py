@@ -60,7 +60,7 @@ def turns_from_grok_jsonl(text: str) -> list[dict[str, Any]]:
             continue
         try:
             item = json.loads(raw)
-        except json.JSONDecodeError as exc:
+        except (json.JSONDecodeError, RecursionError) as exc:
             raise RecordError("bad_transcript", f"Line {line_no} is not JSON.") from exc
         if not isinstance(item, dict):
             raise RecordError("bad_transcript", f"Line {line_no} must be an object.")

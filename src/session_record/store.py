@@ -13,13 +13,15 @@ from __future__ import annotations
 
 import re
 import sqlite3
+from collections.abc import Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Iterator
+from typing import Any
 
 _ID = re.compile(r"^[a-z0-9][a-z0-9_-]{0,63}$")
+_MAX_SQLITE_INT = (1 << 63) - 1
 ROLES = frozenset({"user", "assistant", "tool", "system"})
 KINDS = frozenset({"decision", "file", "open", "note"})
 PREVIEW_LEN = 160
@@ -159,12 +161,14 @@ def parse_address(raw: str) -> Address:
     parts = raw.strip().split("/")
     if len(parts) == 1:
         return Address(check_id(parts[0], label="session id"), "session")
-    if len(parts) == 3 and parts[1] == "turns" and parts[2].isdigit():
-        return Address(
-            check_id(parts[0], label="session id"),
-            "turn",
-            ordinal=int(parts[2]),
-        )
+    if len(parts) == 3 and parts[1] == "turns" and parts[2].isascii() and parts[2].isdigit():
+        ordinal = int(parts[2])
+        if ordinal <= _MAX_SQLITE_INT:
+            return Address(
+                check_id(parts[0], label="session id"),
+                "turn",
+                ordinal=ordinal,
+            )
     if len(parts) == 3 and parts[1] == "sections":
         return Address(
             check_id(parts[0], label="session id"),
@@ -497,8 +501,7 @@ class RecordStore:
         parsed = parse_address(address)
         if offset < 0 or limit < 1:
             raise RecordError("bad_page", "offset must be >= 0 and limit must be >= 1.")
-        if limit > REFER_PAGE:
-            limit = REFER_PAGE
+        limit = min(limit, REFER_PAGE)
         if parsed.kind == "session":
             return self.session_map(parsed.session_id)
         self.initialize()
@@ -673,7 +676,7 @@ def _parse_turn(turn: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(turn, dict):
         raise RecordError("bad_turn", "Each turn must be an object.")
     ordinal = turn.get("ordinal")
-    if isinstance(ordinal, bool) or not isinstance(ordinal, int) or ordinal < 0:
+    if isinstance(ordinal, bool) or not isinstance(ordinal, int) or ordinal < 0 or ordinal > _MAX_SQLITE_INT:
         raise RecordError("bad_turn", "Each turn needs an ordinal integer >= 0.")
     role = turn.get("role")
     if role not in ROLES:
@@ -720,7 +723,7 @@ def _parse_section(
                 f"Section {slug} points at turn {source}, which is not in this session.",
             )
     given = section.get("position", position)
-    if isinstance(given, bool) or not isinstance(given, int) or given < 0:
+    if isinstance(given, bool) or not isinstance(given, int) or given < 0 or given > _MAX_SQLITE_INT:
         raise RecordError("bad_section", "position must be an integer >= 0.")
     return {
         "slug": slug,
@@ -862,7 +865,7 @@ def _situating_lines(
     lines.append(f"section {section['slug']}")
     lines.append(f"kind {section['kind']}")
     lines.append(f"section-title {section['title']}")
-    source = section["source_ordinal"] if "source_ordinal" in section.keys() else None
+    source = section["source_ordinal"] if "source_ordinal" in section.keys() else None  # noqa: SIM118
     if source is not None:
         lines.append(f"source {int(source)}")
     return lines

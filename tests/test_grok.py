@@ -234,7 +234,7 @@ def test_file_errors_and_mcp_handoff(tmp_path, monkeypatch) -> None:
         encoding="utf-8",
     )
     monkeypatch.setenv("SESSION_RECORD_DB", str(tmp_path / "mcp.sqlite"))
-    import session_record.server as server
+    from session_record import server
 
     server._store = None
     filed = server.record_handoff(

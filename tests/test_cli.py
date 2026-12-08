@@ -283,7 +283,7 @@ def test_section_and_offsets_continue(tmp_path, monkeypatch, capsys) -> None:
 
 
 def test_serve_starts_the_mcp_transport(monkeypatch) -> None:
-    import session_record.server as server
+    from session_record import server
 
     seen: list[str] = []
 
@@ -298,7 +298,7 @@ def test_serve_starts_the_mcp_transport(monkeypatch) -> None:
 
 def test_tools_return_errors_as_data(tmp_path, monkeypatch) -> None:
     _db(tmp_path, monkeypatch)
-    import session_record.server as server
+    from session_record import server
 
     server._store = None
     missing = record_refer("not-filed")

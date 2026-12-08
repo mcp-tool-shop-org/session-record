@@ -200,7 +200,7 @@ def test_sessions_do_not_share_turns(tmp_path) -> None:
 
 def test_mcp_tools_file_and_refer(tmp_path, monkeypatch) -> None:
     monkeypatch.setenv("SESSION_RECORD_DB", str(tmp_path / "record.sqlite"))
-    import session_record.server as server
+    from session_record import server
 
     server._store = None
     filed = server.record_file(
