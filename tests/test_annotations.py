@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import asyncio
 
-import session_record.server as server
+from session_record import server
 
 # The four MCP behavior hints, in both the wire (camelCase) spelling that
 # tools/list serializes and the model (snake_case) attribute spelling.

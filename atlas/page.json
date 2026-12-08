@@ -6,7 +6,9 @@
   "breaks": [
     {
       "doors": 2,
-      "importedBy": [],
+      "importedBy": [
+        "fuzz"
+      ],
       "importedByTests": [
         "tests"
       ],
@@ -27,39 +29,94 @@
       "spawnedBy": [
         "root"
       ]
+    },
+    {
+      "doors": 1,
+      "importedBy": [],
+      "importedByTests": [
+        "tests"
+      ],
+      "kind": "part",
+      "name": "fuzz",
+      "partLabel": "fuzz"
     }
   ],
   "changes": {
     "fileCounts": {
-      "added": 0,
+      "added": 7,
       "assigned": 0,
-      "changed": 1,
+      "changed": 10,
       "moved": 0,
-      "parts": 1,
+      "parts": 5,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "import-added",
+        "sentence": "fuzz now imports src.",
+        "subjects": [
+          "fuzz",
+          "src"
+        ]
+      },
+      {
+        "kind": "import-added",
+        "sentence": "tests now imports fuzz.",
+        "subjects": [
+          "tests",
+          "fuzz"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "CI's push trigger now also names `**/*.md` and `LICENSE`.",
+        "subjects": [
+          ".github/workflows/ci.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`47 19 * * 1`), Monday at 19:47 UTC; or by hand. It runs no file this map can see.",
+        "subjects": [
+          ".github/workflows/scorecard.yml"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "README.md is now also read by tests/test_fuzz_corpus.py.",
+        "subjects": [
+          "README.md",
+          "tests/test_fuzz_corpus.py"
+        ]
+      },
+      {
+        "kind": "part",
+        "sentence": "fuzz is a new part, drawn from `fuzz/**`.",
+        "subjects": [
+          "fuzz"
+        ]
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-11-11; 1 file changed content.",
+        "sentence": "7 files added and 10 changed content, across 5 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "acaa581cc9c64a6c876189cce10432cdc687462d",
-      "generatedAt": "2026-11-11T22:40:50.736Z"
+      "commit": "5b7b0ef91e76b9dcaaf6e70b325b8a1efbf30d0f",
+      "generatedAt": "2026-12-05T18:22:09.540Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "5b7b0ef91e76b9dcaaf6e70b325b8a1efbf30d0f",
+  "commit": "8dbe38d4f51087ed1c683a721273df3c67929c6d",
   "defaultBranch": "main",
-  "derived": "4 parts, mostly Python (11 files). Work enters through 2 doors; the busiest is CI, which reaches 2 parts. People run session-record.",
+  "derived": "5 parts, mostly Python (14 files). Work enters through 3 doors; the busiest is CI, which reaches 3 parts. People run session-record.",
   "doors": [
     {
       "checks": [],
@@ -74,7 +131,12 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 5
+          "files": 7
+        },
+        {
+          "boundary": "fuzz",
+          "depth": 1,
+          "files": 1
         },
         {
           "boundary": "src",
@@ -93,7 +155,30 @@
       "stages": [],
       "triggers": [
         "on a pull request to main",
-        "on a push to main",
+        "on a push to main except when only **/*.md or LICENSE change",
+        "or by hand"
+      ]
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": ".github/workflows/scorecard.yml",
+      "id": ".github/workflows/scorecard.yml",
+      "landings": [],
+      "name": "OpenSSF Scorecard",
+      "pushes": false,
+      "reach": [],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [
+        "uploads a SARIF report to code scanning"
+      ],
+      "stages": [],
+      "triggers": [
+        "on a `branch_protection_rule` event",
+        "on a schedule (`47 19 * * 1`), Monday at 19:47 UTC",
         "or by hand"
       ]
     },
@@ -129,6 +214,16 @@
   "duplicatesNote": [],
   "edges": [
     {
+      "from": "fuzz",
+      "fromTests": false,
+      "to": "src"
+    },
+    {
+      "from": "tests",
+      "fromTests": true,
+      "to": "fuzz"
+    },
+    {
       "from": "tests",
       "fromTests": true,
       "to": "src"
@@ -136,7 +231,7 @@
   ],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-12-05T18:22:09.540Z",
+  "generatedAt": "2026-12-08T07:40:10.948Z",
   "limits": [
     "1 write and 1 read use paths built at run time and are not named here.",
     "3 reads go to a path their caller passes, not to this repository.",
@@ -145,11 +240,12 @@
   "mainDoor": ".github/workflows/ci.yml",
   "partLabels": {
     ".github": ".github",
+    "fuzz": "fuzz",
     "root": "the repository root",
     "src": "src",
     "tests": "tests"
   },
-  "parts": 4,
+  "parts": 5,
   "readers": [],
   "repo": "mcp-tool-shop-org/session-record",
   "sequences": [],
@@ -163,9 +259,9 @@
   "startReason": "This path follows session-record (a command people run) from its entry, since CI runs only tests.",
   "summary": "A private Python package that stores a session as addresses a later turn can open.",
   "summaryFrom": "person",
-  "testFiles": 5,
+  "testFiles": 7,
   "testedBy": {
-    "src": 5
+    "src": 7
   },
   "testedCodeParts": 1,
   "unnamedWrites": 1,

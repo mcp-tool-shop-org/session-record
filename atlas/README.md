@@ -1,26 +1,33 @@
 # session-record: how it works
 
-Mapped at 2026-12-05 from commit 5b7b0ef by Atlas 1.28.0.
+Mapped at 2026-12-08 from commit 8dbe38d by Atlas 1.28.0.
 
 ## What this is
 
 A private Python package that stores a session as addresses a later turn can open. (written by a person)
 
-4 parts, mostly Python (11 files). Work enters through 2 doors; the busiest is CI, which reaches 2 parts. People run session-record.
+5 parts, mostly Python (14 files). Work enters through 3 doors; the busiest is CI, which reaches 3 parts. People run session-record.
 
-## What changed since 2026-11-11 (acaa581)
+## What changed since 2026-12-05 (5b7b0ef)
 
-Nothing structural changed since 2026-11-11; 1 file changed content.
+- fuzz now imports src.
+- tests now imports fuzz.
+- CI's push trigger now also names `**/*.md` and `LICENSE`.
+- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`47 19 * * 1`), Monday at 19:47 UTC; or by hand. It runs no file this map can see.
+- README.md is now also read by tests/test_fuzz_corpus.py.
+- fuzz is a new part, drawn from `fuzz/**`.
+- 7 files added and 10 changed content, across 5 parts.
 
 ## What comes in
 
-1. **CI.** On a pull request to main; on a push to main; or by hand. Runs tests/.
-2. **session-record** (a command people run). Runs src/session_record/__main__.py.
+1. **CI.** On a pull request to main; on a push to main except when only **/*.md or LICENSE change; or by hand. Runs tests/.
+2. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`47 19 * * 1`), Monday at 19:47 UTC; or by hand. Runs no file this map can see.
+3. **session-record** (a command people run). Runs src/session_record/__main__.py.
 
 ## What happens through CI
 
 1. The workflow runs tests/ in tests.
-2. That reaches src (5 files).
+2. That reaches fuzz (1 file) and src (5 files).
 3. It uploads coverage to Codecov.
 
 ## Who reads the results
@@ -29,12 +36,15 @@ CI writes nothing this map can see.
 
 ## The other doors
 
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
+
 **session-record** (a command people run) runs src/session_record/__main__.py.
 
 ## What breaks what
 
-- **src** is run as a child process by 1 part (the repository root) and sits on the path of 2 doors.
+- **src** is imported by 1 part (fuzz), and by 1 more only from tests, is run as a child process by 1 part (the repository root), and sits on the path of 2 doors.
 - **tests** is run as a child process by 1 part (the repository root) and sits on the path of 1 door.
+- **fuzz** is imported only from tests, by 1 part (tests), and sits on the path of 1 door.
 
 ## What tends to change together
 

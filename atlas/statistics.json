@@ -26,6 +26,24 @@
         "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
+        "importsOnly": [
+          "tests"
+        ]
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": "fuzz",
+      "qualifyingSourceCommits": 0,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
         "importsOnly": []
       },
       "cohesion": null,
@@ -43,6 +61,7 @@
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": [
+          "fuzz",
           "root",
           "tests"
         ]
@@ -52,7 +71,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "src",
-      "qualifyingSourceCommits": 3,
+      "qualifyingSourceCommits": 5,
       "rebaseline": null
     },
     {
@@ -70,7 +89,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "tests",
-      "qualifyingSourceCommits": 4,
+      "qualifyingSourceCommits": 6,
       "rebaseline": null
     }
   ],
@@ -78,9 +97,14 @@
     "definition": "commits is how many commits in the window touch the file, including merges and commits dropped from coupling. lines is added plus deleted in those commits.",
     "files": [
       {
-        "commits": 4,
-        "lines": 131,
+        "commits": 6,
+        "lines": 136,
         "path": ".github/workflows/ci.yml"
+      },
+      {
+        "commits": 1,
+        "lines": 57,
+        "path": ".github/workflows/scorecard.yml"
       },
       {
         "commits": 2,
@@ -98,8 +122,8 @@
         "path": "LICENSE"
       },
       {
-        "commits": 6,
-        "lines": 112,
+        "commits": 7,
+        "lines": 114,
         "path": "README.md"
       },
       {
@@ -118,8 +142,8 @@
         "path": "SHIP_GATE.md"
       },
       {
-        "commits": 4,
-        "lines": 103,
+        "commits": 5,
+        "lines": 109,
         "path": "atlas/README.md"
       },
       {
@@ -128,18 +152,18 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 4,
-        "lines": 226,
+        "commits": 5,
+        "lines": 246,
         "path": "atlas/page.json"
       },
       {
-        "commits": 4,
-        "lines": 355,
+        "commits": 5,
+        "lines": 389,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 4,
-        "lines": 2102,
+        "commits": 5,
+        "lines": 2114,
         "path": "atlas/structure.json"
       },
       {
@@ -168,14 +192,19 @@
         "path": "src/session_record/grok.py"
       },
       {
-        "commits": 4,
-        "lines": 228,
+        "commits": 5,
+        "lines": 281,
         "path": "src/session_record/server.py"
       },
       {
         "commits": 4,
         "lines": 955,
         "path": "src/session_record/store.py"
+      },
+      {
+        "commits": 1,
+        "lines": 84,
+        "path": "tests/test_annotations.py"
       },
       {
         "commits": 4,
@@ -213,9 +242,9 @@
     "level": "low",
     "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
   },
-  "generatedAt": "2026-12-05T18:22:09.540Z",
+  "generatedAt": "2026-12-08T07:40:10.948Z",
   "generatedFrom": {
-    "commit": "5b7b0ef91e76b9dcaaf6e70b325b8a1efbf30d0f"
+    "commit": "8dbe38d4f51087ed1c683a721273df3c67929c6d"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -227,7 +256,7 @@
   },
   "pairs": [],
   "parameters": {
-    "appliedChangesetLimit": 6.5,
+    "appliedChangesetLimit": 8.25,
     "changeset": 50,
     "changesetFraction": 0.25,
     "cohesionDrop": 0.2,
@@ -236,16 +265,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "both",
-    "headDate": "2026-11-12T03:42:26-05:00",
-    "inScopeFiles": 26,
+    "headDate": "2026-12-07T11:39:59-05:00",
+    "inScopeFiles": 33,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 11,
+    "qualifyingCommits": 18,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-05-16T08:42:26.000Z",
+    "since": "2026-06-10T16:39:59.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

@@ -9,8 +9,8 @@ from session_record.store import (
     PREVIEW_LEN,
     REFER_PAGE,
     RecordError,
-    preview,
     RecordStore,
+    preview,
 )
 
 

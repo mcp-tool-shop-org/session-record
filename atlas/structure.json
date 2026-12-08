@@ -9,8 +9,16 @@
       "externals": 0,
       "files": [
         {
-          "hash": "a4c4d93e7908888d29f5d7d0db5b6da523d0e5e68e04144f3f57de11bf2e2fcc",
+          "hash": "c378e909f01e3bd3788db7c6a09ea58fb5157bd54be436d7fe481b8e3bdc8eea",
+          "path": ".github/dependabot.yml"
+        },
+        {
+          "hash": "9264bdf019a61129b98230f5968bc99591ec620236b1a90c6cf3ca825c53c8a8",
           "path": ".github/workflows/ci.yml"
+        },
+        {
+          "hash": "0fe1e7a4be5e4f53dd339a9089b9994ba160f07006336eb758535de4561112ac",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -21,6 +29,101 @@
       "origin": "authored",
       "role": "config",
       "testedBy": 0,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "exports": [
+            "TestOneInput",
+            "main"
+          ],
+          "failurePaths": [
+            {
+              "kind": "except",
+              "line": 28
+            },
+            {
+              "in": "_exercise_transcript",
+              "kind": "except",
+              "line": 71
+            },
+            {
+              "in": "_exercise_transcript",
+              "kind": "except",
+              "line": 85
+            },
+            {
+              "in": "_exercise_addresses",
+              "kind": "except",
+              "line": 97
+            },
+            {
+              "in": "_exercise_addresses",
+              "kind": "except",
+              "line": 104
+            },
+            {
+              "in": "_exercise_addresses",
+              "kind": "except",
+              "line": 110
+            },
+            {
+              "in": "_exercise_structured_session",
+              "kind": "except",
+              "line": 117
+            },
+            {
+              "in": "_exercise_structured_session",
+              "kind": "except",
+              "line": 147
+            },
+            {
+              "in": "_exercise_find_and_cli",
+              "kind": "except",
+              "line": 162
+            },
+            {
+              "in": "_exercise_find_and_cli",
+              "kind": "except",
+              "line": 174
+            },
+            {
+              "in": "_exercise_find_and_cli",
+              "kind": "except",
+              "line": 180
+            },
+            {
+              "kind": "raise",
+              "line": 209
+            }
+          ],
+          "hash": "a5430a76eee44cde5a1fcfcf48bd50ab002237e67d95dd19c3eb5c8686b99d9e",
+          "importsFiles": [
+            "src/session_record/__main__.py",
+            "src/session_record/grok.py",
+            "src/session_record/store.py"
+          ],
+          "path": "fuzz/fuzz_session_record.py"
+        }
+      ],
+      "globs": [
+        "fuzz/**"
+      ],
+      "importConfidence": "full",
+      "name": "fuzz",
+      "origin": "authored",
+      "role": "test",
+      "testRunners": [
+        "pytest"
+      ],
+      "testedBy": 1,
       "unresolvedSites": 0
     },
     {
@@ -40,11 +143,15 @@
           "path": "CHANGELOG.md"
         },
         {
+          "hash": "fbecd9bc75ba0ed022aa5cf850ffa0ab7e64525c2485a8af36dd8bae2557198d",
+          "path": "CONTRIBUTING.md"
+        },
+        {
           "hash": "eb4d87e8ad095f9c0cfc1c8bd13910b695bd39bd5e5972064f8b5027df6a3bdc",
           "path": "LICENSE"
         },
         {
-          "hash": "b9d1368271d7ab9ae6809a4f826d472ca38af003ffed04c62397a6507af69fbe",
+          "hash": "3a6d7d5e2cf28aa26a25b85162a63a294ec1de07b9a2b66bc164616734c2326b",
           "path": "README.md"
         },
         {
@@ -64,8 +171,12 @@
           "path": "codecov.yml"
         },
         {
-          "hash": "496a8bde3681d625256dd6727d79e0f7e027db557196530f747e689903213106",
+          "hash": "499d6e88c2ca2f008ca6d180ca70dcd11c1248020bfbedb6b1cb3c50739d537b",
           "path": "pyproject.toml"
+        },
+        {
+          "hash": "59d28c09f380ad5058ba0e6204dd40d03cd197f52bb6470937df15f464b54833",
+          "path": "uv.lock"
         },
         {
           "exports": [
@@ -680,7 +791,7 @@
               "line": 168
             }
           ],
-          "hash": "a765c574c1c2ad04a53606fe1b844fbe12881922d6b8a1e64f4849c4720a8953",
+          "hash": "88a70979d167a09653d8e4a121f5bb545cfaabf083afbd84c71b3d0107623545",
           "importsFiles": [
             "src/session_record/store.py"
           ],
@@ -1115,10 +1226,10 @@
             {
               "in": "_call",
               "kind": "except",
-              "line": 59
+              "line": 98
             }
           ],
-          "hash": "5f17356ce7415eb4d03a4fcbc1c773cc6f59e4ac967bca662c6a862c69b95a64",
+          "hash": "64e8f19aa3b91ed5046f26cdaf04b337aaee755212798b0234a849458b4ab9ec",
           "importsFiles": [
             "src/session_record/grok.py",
             "src/session_record/store.py"
@@ -1128,14 +1239,14 @@
             {
               "calls": [
                 {
-                  "line": 51,
+                  "line": 90,
                   "name": "RecordStore",
                   "target": {
                     "file": "src/session_record/store.py"
                   }
                 },
                 {
-                  "line": 52,
+                  "line": 91,
                   "name": "initialize",
                   "receiver": "RecordStore",
                   "target": {
@@ -1151,7 +1262,7 @@
             {
               "calls": [
                 {
-                  "line": 51,
+                  "line": 90,
                   "name": "RecordStore",
                   "target": {
                     "file": "src/session_record/store.py"
@@ -1159,7 +1270,7 @@
                   "via": "get_store"
                 },
                 {
-                  "line": 52,
+                  "line": 91,
                   "name": "initialize",
                   "receiver": "RecordStore",
                   "target": {
@@ -1176,7 +1287,7 @@
             {
               "calls": [
                 {
-                  "line": 51,
+                  "line": 90,
                   "name": "RecordStore",
                   "target": {
                     "file": "src/session_record/store.py"
@@ -1184,7 +1295,7 @@
                   "via": "get_store"
                 },
                 {
-                  "line": 52,
+                  "line": 91,
                   "name": "initialize",
                   "receiver": "RecordStore",
                   "target": {
@@ -1201,7 +1312,7 @@
             {
               "calls": [
                 {
-                  "line": 51,
+                  "line": 90,
                   "name": "RecordStore",
                   "target": {
                     "file": "src/session_record/store.py"
@@ -1209,7 +1320,7 @@
                   "via": "get_store"
                 },
                 {
-                  "line": 52,
+                  "line": 91,
                   "name": "initialize",
                   "receiver": "RecordStore",
                   "target": {
@@ -1226,7 +1337,7 @@
             {
               "calls": [
                 {
-                  "line": 51,
+                  "line": 90,
                   "name": "RecordStore",
                   "target": {
                     "file": "src/session_record/store.py"
@@ -1234,7 +1345,7 @@
                   "via": "get_store"
                 },
                 {
-                  "line": 52,
+                  "line": 91,
                   "name": "initialize",
                   "receiver": "RecordStore",
                   "target": {
@@ -1251,7 +1362,7 @@
             {
               "calls": [
                 {
-                  "line": 51,
+                  "line": 90,
                   "name": "RecordStore",
                   "target": {
                     "file": "src/session_record/store.py"
@@ -1259,7 +1370,7 @@
                   "via": "get_store"
                 },
                 {
-                  "line": 52,
+                  "line": 91,
                   "name": "initialize",
                   "receiver": "RecordStore",
                   "target": {
@@ -1268,7 +1379,7 @@
                   "via": "get_store"
                 },
                 {
-                  "line": 175,
+                  "line": 214,
                   "name": "file_grok_transcript",
                   "target": {
                     "file": "src/session_record/grok.py"
@@ -1283,7 +1394,7 @@
             {
               "calls": [
                 {
-                  "line": 51,
+                  "line": 90,
                   "name": "RecordStore",
                   "target": {
                     "file": "src/session_record/store.py"
@@ -1291,7 +1402,7 @@
                   "via": "get_store"
                 },
                 {
-                  "line": 52,
+                  "line": 91,
                   "name": "initialize",
                   "receiver": "RecordStore",
                   "target": {
@@ -1308,7 +1419,7 @@
             {
               "calls": [
                 {
-                  "line": 51,
+                  "line": 90,
                   "name": "RecordStore",
                   "target": {
                     "file": "src/session_record/store.py"
@@ -1316,7 +1427,7 @@
                   "via": "get_store"
                 },
                 {
-                  "line": 52,
+                  "line": 91,
                   "name": "initialize",
                   "receiver": "RecordStore",
                   "target": {
@@ -1344,162 +1455,157 @@
             {
               "in": "check_id",
               "kind": "raise",
-              "line": 137
+              "line": 139
             },
             {
               "in": "parse_address",
               "kind": "raise",
-              "line": 155
+              "line": 157
             },
             {
               "in": "parse_address",
               "kind": "raise",
-              "line": 174
+              "line": 178
             },
             {
               "in": "_clean_text",
               "kind": "raise",
-              "line": 192
+              "line": 196
             },
             {
               "in": "_clean_text",
               "kind": "raise",
-              "line": 194
+              "line": 198
             },
             {
               "in": "_clean_title",
               "kind": "raise",
-              "line": 200
+              "line": 204
             },
             {
               "in": "_clean_title",
               "kind": "raise",
-              "line": 203
+              "line": 207
             },
             {
               "in": "_connect",
               "kind": "except",
-              "line": 220
+              "line": 224
             },
             {
               "in": "_connect",
               "kind": "raise",
-              "line": 222
+              "line": 226
             },
             {
               "in": "file_session",
               "kind": "raise",
-              "line": 263
+              "line": 267
             },
             {
               "in": "file_session",
               "kind": "raise",
-              "line": 266
+              "line": 270
             },
             {
               "in": "file_session",
               "kind": "raise",
-              "line": 273
+              "line": 277
             },
             {
               "in": "file_session",
               "kind": "raise",
-              "line": 284
+              "line": 288
             },
             {
               "in": "add_section",
               "kind": "raise",
-              "line": 357
+              "line": 361
             },
             {
               "in": "add_section",
               "kind": "except",
-              "line": 390
+              "line": 394
             },
             {
               "in": "add_section",
               "kind": "raise",
-              "line": 391
+              "line": 395
             },
             {
               "in": "session_map",
               "kind": "raise",
-              "line": 419
+              "line": 423
             },
             {
               "in": "session_map",
               "kind": "raise",
-              "line": 421
+              "line": 425
             },
             {
               "in": "session_map",
               "kind": "raise",
-              "line": 429
+              "line": 433
             },
             {
               "in": "session_map",
               "kind": "raise",
-              "line": 466
+              "line": 470
             },
             {
               "in": "refer",
               "kind": "raise",
-              "line": 499
+              "line": 503
             },
             {
               "in": "refer",
               "kind": "raise",
-              "line": 516
+              "line": 519
             },
             {
               "in": "refer",
               "kind": "raise",
-              "line": 538
+              "line": 541
             },
             {
               "in": "list_sessions",
               "kind": "raise",
-              "line": 566
+              "line": 569
             },
             {
               "in": "list_sessions",
               "kind": "raise",
-              "line": 568
+              "line": 571
             },
             {
               "in": "list_sessions",
               "kind": "raise",
-              "line": 592
+              "line": 595
             },
             {
               "in": "find",
               "kind": "raise",
-              "line": 630
+              "line": 633
             },
             {
               "in": "find",
               "kind": "raise",
-              "line": 632
+              "line": 635
             },
             {
               "in": "find",
               "kind": "except",
-              "line": 658
-            },
-            {
-              "in": "find",
-              "kind": "raise",
-              "line": 659
-            },
-            {
-              "in": "find",
-              "kind": "raise",
               "line": 661
             },
             {
-              "in": "_parse_turn",
+              "in": "find",
               "kind": "raise",
-              "line": 674
+              "line": 662
+            },
+            {
+              "in": "find",
+              "kind": "raise",
+              "line": 664
             },
             {
               "in": "_parse_turn",
@@ -1524,42 +1630,42 @@
             {
               "in": "_parse_turn",
               "kind": "raise",
-              "line": 690
+              "line": 689
+            },
+            {
+              "in": "_parse_turn",
+              "kind": "raise",
+              "line": 693
             },
             {
               "in": "_parse_section",
               "kind": "raise",
-              "line": 708
+              "line": 711
             },
             {
               "in": "_parse_section",
               "kind": "raise",
-              "line": 712
+              "line": 715
             },
             {
               "in": "_parse_section",
               "kind": "raise",
-              "line": 716
+              "line": 719
             },
             {
               "in": "_parse_section",
               "kind": "raise",
-              "line": 718
+              "line": 721
             },
             {
               "in": "_parse_section",
               "kind": "raise",
-              "line": 724
+              "line": 727
             },
             {
               "in": "_page",
               "kind": "raise",
-              "line": 762
-            },
-            {
-              "in": "_fts_query",
-              "kind": "raise",
-              "line": 907
+              "line": 765
             },
             {
               "in": "_fts_query",
@@ -1567,18 +1673,23 @@
               "line": 910
             },
             {
+              "in": "_fts_query",
+              "kind": "raise",
+              "line": 913
+            },
+            {
               "in": "_find_match",
               "kind": "raise",
-              "line": 929
+              "line": 932
             }
           ],
-          "hash": "30e13f646072722ed7144e28b4a94313171021c9235901c181e92c838dc50607",
+          "hash": "e7b2b99c31a93f578193a4577262e3979825e7e4b6aa539921f780036ab0ddd2",
           "path": "src/session_record/store.py",
           "sequences": [
             {
               "calls": [
                 {
-                  "line": 804,
+                  "line": 807,
                   "name": "executemany",
                   "target": null
                 }
@@ -1591,12 +1702,12 @@
             {
               "calls": [
                 {
-                  "line": 814,
+                  "line": 817,
                   "name": "execute",
                   "target": null
                 },
                 {
-                  "line": 804,
+                  "line": 807,
                   "name": "executemany",
                   "target": null,
                   "via": "_write_callbacks"
@@ -1610,12 +1721,12 @@
             {
               "calls": [
                 {
-                  "line": 917,
+                  "line": 920,
                   "name": "execute",
                   "target": null
                 },
                 {
-                  "line": 940,
+                  "line": 943,
                   "name": "splitlines",
                   "target": null,
                   "via": "_matching_line"
@@ -1629,7 +1740,7 @@
             {
               "calls": [
                 {
-                  "line": 940,
+                  "line": 943,
                   "name": "splitlines",
                   "target": null
                 }
@@ -1665,7 +1776,7 @@
       "testRunners": [
         "pytest"
       ],
-      "testedBy": 5,
+      "testedBy": 7,
       "unresolvedSites": 0
     },
     {
@@ -1676,6 +1787,22 @@
       "entryPoints": [],
       "externals": 0,
       "files": [
+        {
+          "exports": [
+            "test_every_tool_emits_all_four_boolean_hints",
+            "test_hint_values_match_each_handler_behavior",
+            "test_no_tool_claims_the_open_world",
+            "test_only_search_and_inspect_tools_are_read_only",
+            "test_tools_list_covers_exactly_the_known_tools"
+          ],
+          "hash": "851ccb42db731cc038229a225ae393f27098fa23227769b194c1267e711920cb",
+          "importsFiles": [
+            "src/session_record/__init__.py",
+            "src/session_record/server.py"
+          ],
+          "path": "tests/test_annotations.py",
+          "pytestStyle": true
+        },
         {
           "exports": [
             "test_find_pages_and_notices_a_missing_row",
@@ -1709,8 +1836,14 @@
             "test_serve_starts_the_mcp_transport",
             "test_tools_return_errors_as_data"
           ],
-          "hash": "30081607839ed3c24b5488c0988293d8a67dea0df33e977879c98bfb6a80fba2",
+          "hash": "7de35e83b33a768e349b9821fae610c90dfa0852234dad5e1ed26a5377a16c09",
+          "importOrder": [
+            "src/session_record/__main__.py",
+            "src/session_record/server.py",
+            "src/session_record/__init__.py"
+          ],
           "importsFiles": [
+            "src/session_record/__init__.py",
             "src/session_record/__main__.py",
             "src/session_record/server.py"
           ],
@@ -1723,18 +1856,38 @@
         },
         {
           "exports": [
+            "test_deeply_nested_jsonl_raises_record_error",
+            "test_fuzz_deterministic_mutations",
+            "test_fuzz_seed_corpus",
+            "test_oversized_input_is_ignored_cleanly",
+            "test_unicode_superscript_and_64bit_overflow_addresses_rejected"
+          ],
+          "hash": "b2b7c74353e7ace63cbb497cfd0244ec0d0d4ef76c08dc167f41b6befcedf53e",
+          "importsFiles": [
+            "fuzz/fuzz_session_record.py",
+            "src/session_record/grok.py",
+            "src/session_record/store.py"
+          ],
+          "path": "tests/test_fuzz_corpus.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
+        },
+        {
+          "exports": [
             "test_file_errors_and_mcp_handoff",
             "test_handoff_files_turns_and_skips_reasoning",
             "test_parser_rejects_a_bad_line",
             "test_parser_shapes"
           ],
-          "hash": "cbef316798529e7dde4191d4a673ad28fd4be24dc0a4001a06d9dd28c2c3d3f4",
+          "hash": "e8c0db53ff082907f9456e9a1fcc8ce64550a2f40f00623e9bde8c81bbc183ff",
           "importOrder": [
             "src/session_record/grok.py",
             "src/session_record/store.py",
+            "src/session_record/__init__.py",
             "src/session_record/server.py"
           ],
           "importsFiles": [
+            "src/session_record/__init__.py",
             "src/session_record/grok.py",
             "src/session_record/server.py",
             "src/session_record/store.py"
@@ -1755,12 +1908,14 @@
             "test_section_must_point_at_a_real_turn",
             "test_sessions_do_not_share_turns"
           ],
-          "hash": "44f073d91fc602b3c24172d4f3d7469f8c1539bdbad0075bf3172a1f0edd5f0f",
+          "hash": "4693de9699c140d7eca612f31c04688a3b15d50670a63403c70c7a2eeb4b3e3f",
           "importOrder": [
             "src/session_record/store.py",
+            "src/session_record/__init__.py",
             "src/session_record/server.py"
           ],
           "importsFiles": [
+            "src/session_record/__init__.py",
             "src/session_record/server.py",
             "src/session_record/store.py"
           ],
@@ -1777,7 +1932,7 @@
             "test_section_without_a_source_and_a_duplicate_name",
             "test_user_turn_does_not_keep_a_tool_name"
           ],
-          "hash": "e5db621ed6dd94e413d0ee22f2d81a8acddec08df206af3d5eb17c36663c2247",
+          "hash": "272d39fc66b53519e123f5e5d250ab2d0ea05dde44e66f306fafcdd1ea1f4615",
           "importsFiles": [
             "src/session_record/store.py"
           ],
@@ -1808,17 +1963,23 @@
           "dir": "",
           "job": "test",
           "programs": [
-            "pip",
-            "python"
+            "uv"
           ],
-          "step": "Install"
+          "step": "Install locked dependencies (Python ${{ matrix.python-version }})"
         },
         {
           "dir": "",
           "job": "test",
           "programs": [
-            "pip-audit",
-            "python"
+            "uv"
+          ],
+          "step": "Lint"
+        },
+        {
+          "dir": "",
+          "job": "test",
+          "programs": [
+            "uv"
           ],
           "step": "Audit installed packages"
         },
@@ -1826,7 +1987,7 @@
           "dir": "",
           "job": "test",
           "programs": [
-            "pytest"
+            "uv"
           ],
           "step": "Run tests"
         },
@@ -1858,21 +2019,6 @@
             }
           ],
           "setup": [
-            {
-              "ranges": [
-                {
-                  "from": "3.11",
-                  "range": ">=3.11.0 <3.12.0-0"
-                },
-                {
-                  "from": "3.12",
-                  "range": ">=3.12.0 <3.13.0-0"
-                }
-              ],
-              "step": "Set up Python ${{ matrix.python-version }}",
-              "uses": "actions/setup-python",
-              "version": "${{ matrix.python-version }}"
-            },
             {
               "ranges": [
                 {
@@ -1915,14 +2061,23 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 5
+          "files": 7
+        },
+        {
+          "boundary": "fuzz",
+          "depth": 1,
+          "enters": {
+            "file": "fuzz/fuzz_session_record.py",
+            "from": "tests/test_fuzz_corpus.py"
+          },
+          "files": 1
         },
         {
           "boundary": "src",
           "depth": 1,
           "enters": {
-            "file": "src/session_record/store.py",
-            "from": "tests/test_callback.py"
+            "file": "src/session_record/__init__.py",
+            "from": "tests/test_annotations.py"
           },
           "files": 5
         }
@@ -1955,7 +2110,7 @@
         {
           "config": "pyproject.toml",
           "coverage": true,
-          "files": 5,
+          "files": 7,
           "job": "test",
           "junit": true,
           "runner": "pytest",
@@ -1973,7 +2128,100 @@
           "branches": [
             "main"
           ],
-          "event": "push"
+          "event": "push",
+          "paths-ignore": [
+            "**/*.md",
+            "LICENSE"
+          ]
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "unresolvedChecks": [
+        {
+          "job": "test",
+          "manifest": "pyproject.toml",
+          "requires": ">=3.11",
+          "rule": "D1-python",
+          "step": "Install locked dependencies (Python ${{ matrix.python-version }})",
+          "tool": "uv sync",
+          "why": "no setup-python step before it"
+        }
+      ],
+      "unresolvedExpressions": [
+        {
+          "adds": "words",
+          "job": "test",
+          "step": "Install locked dependencies (Python ${{ matrix.python-version }})"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/download-artifact",
+        "actions/setup-node",
+        "actions/upload-artifact",
+        "astral-sh/setup-uv",
+        "codecov/codecov-action"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "47 19 * * 1",
+          "event": "schedule"
         },
         {
           "event": "workflow_dispatch"
@@ -1981,11 +2229,9 @@
       ],
       "uses": [
         "actions/checkout",
-        "actions/download-artifact",
-        "actions/setup-node",
-        "actions/setup-python",
         "actions/upload-artifact",
-        "codecov/codecov-action"
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
       ],
       "usesWorkflowToken": false
     },
@@ -2034,6 +2280,11 @@
   ],
   "edges": [
     {
+      "from": "fuzz",
+      "kind": "file",
+      "to": "src"
+    },
+    {
       "from": "root",
       "kind": "spawns",
       "to": "src"
@@ -2047,13 +2298,19 @@
       "from": "tests",
       "fromTests": true,
       "kind": "file",
+      "to": "fuzz"
+    },
+    {
+      "from": "tests",
+      "fromTests": true,
+      "kind": "file",
       "to": "src"
     }
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "5b7b0ef91e76b9dcaaf6e70b325b8a1efbf30d0f",
-    "tracked": 21
+    "commit": "8dbe38d4f51087ed1c683a721273df3c67929c6d",
+    "tracked": 28
   },
   "landings": [
     {
@@ -2062,6 +2319,12 @@
           "by": "pyproject.toml",
           "call": "configuration",
           "confidence": "config"
+        },
+        {
+          "by": "tests/test_fuzz_corpus.py",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
         }
       ],
       "target": "README.md",
@@ -2083,6 +2346,6 @@
   "packageFacts": 1,
   "submodules": [],
   "symlinks": [],
-  "testFiles": 5,
+  "testFiles": 7,
   "unassigned": []
 }
