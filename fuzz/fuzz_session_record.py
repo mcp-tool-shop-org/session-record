@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Atheris fuzzing harness for session-record parsing, validation, and storage.
 
 Exercises:

@@ -43,78 +43,33 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 7,
+      "added": 0,
       "assigned": 0,
-      "changed": 10,
+      "changed": 1,
       "moved": 0,
-      "parts": 5,
+      "parts": 1,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "import-added",
-        "sentence": "fuzz now imports src.",
-        "subjects": [
-          "fuzz",
-          "src"
-        ]
-      },
-      {
-        "kind": "import-added",
-        "sentence": "tests now imports fuzz.",
-        "subjects": [
-          "tests",
-          "fuzz"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "CI's push trigger now also names `**/*.md` and `LICENSE`.",
-        "subjects": [
-          ".github/workflows/ci.yml"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`47 19 * * 1`), Monday at 19:47 UTC; or by hand. It runs no file this map can see.",
-        "subjects": [
-          ".github/workflows/scorecard.yml"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "README.md is now also read by tests/test_fuzz_corpus.py.",
-        "subjects": [
-          "README.md",
-          "tests/test_fuzz_corpus.py"
-        ]
-      },
-      {
-        "kind": "part",
-        "sentence": "fuzz is a new part, drawn from `fuzz/**`.",
-        "subjects": [
-          "fuzz"
-        ]
-      },
-      {
         "kind": "counts",
-        "sentence": "7 files added and 10 changed content, across 5 parts.",
+        "sentence": "Nothing structural changed since 2026-12-08; 1 file changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "5b7b0ef91e76b9dcaaf6e70b325b8a1efbf30d0f",
-      "generatedAt": "2026-12-05T18:22:09.540Z"
+      "commit": "8dbe38d4f51087ed1c683a721273df3c67929c6d",
+      "generatedAt": "2026-12-08T07:40:10.948Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "8dbe38d4f51087ed1c683a721273df3c67929c6d",
+  "commit": "b79f44ea61f1777072132ff325511726d49f3773",
   "defaultBranch": "main",
   "derived": "5 parts, mostly Python (14 files). Work enters through 3 doors; the busiest is CI, which reaches 3 parts. People run session-record.",
   "doors": [
@@ -231,7 +186,7 @@
   ],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-12-08T07:40:10.948Z",
+  "generatedAt": "2026-12-08T07:41:47.944Z",
   "limits": [
     "1 write and 1 read use paths built at run time and are not named here.",
     "3 reads go to a path their caller passes, not to this repository.",

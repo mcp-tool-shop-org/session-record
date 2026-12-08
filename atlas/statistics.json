@@ -97,8 +97,13 @@
     "definition": "commits is how many commits in the window touch the file, including merges and commits dropped from coupling. lines is added plus deleted in those commits.",
     "files": [
       {
-        "commits": 6,
-        "lines": 136,
+        "commits": 1,
+        "lines": 13,
+        "path": ".github/dependabot.yml"
+      },
+      {
+        "commits": 7,
+        "lines": 165,
         "path": ".github/workflows/ci.yml"
       },
       {
@@ -118,12 +123,17 @@
       },
       {
         "commits": 1,
+        "lines": 65,
+        "path": "CONTRIBUTING.md"
+      },
+      {
+        "commits": 1,
         "lines": 21,
         "path": "LICENSE"
       },
       {
-        "commits": 7,
-        "lines": 114,
+        "commits": 8,
+        "lines": 115,
         "path": "README.md"
       },
       {
@@ -142,28 +152,28 @@
         "path": "SHIP_GATE.md"
       },
       {
-        "commits": 5,
-        "lines": 109,
+        "commits": 6,
+        "lines": 135,
         "path": "atlas/README.md"
       },
       {
-        "commits": 1,
-        "lines": 18,
+        "commits": 2,
+        "lines": 22,
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 5,
-        "lines": 246,
+        "commits": 6,
+        "lines": 374,
         "path": "atlas/page.json"
       },
       {
-        "commits": 5,
-        "lines": 389,
+        "commits": 6,
+        "lines": 464,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 5,
-        "lines": 2114,
+        "commits": 6,
+        "lines": 2599,
         "path": "atlas/structure.json"
       },
       {
@@ -172,8 +182,13 @@
         "path": "codecov.yml"
       },
       {
-        "commits": 2,
-        "lines": 57,
+        "commits": 1,
+        "lines": 209,
+        "path": "fuzz/fuzz_session_record.py"
+      },
+      {
+        "commits": 3,
+        "lines": 61,
         "path": "pyproject.toml"
       },
       {
@@ -187,8 +202,8 @@
         "path": "src/session_record/__main__.py"
       },
       {
-        "commits": 2,
-        "lines": 180,
+        "commits": 3,
+        "lines": 182,
         "path": "src/session_record/grok.py"
       },
       {
@@ -197,13 +212,13 @@
         "path": "src/session_record/server.py"
       },
       {
-        "commits": 4,
-        "lines": 955,
+        "commits": 5,
+        "lines": 982,
         "path": "src/session_record/store.py"
       },
       {
-        "commits": 1,
-        "lines": 84,
+        "commits": 2,
+        "lines": 86,
         "path": "tests/test_annotations.py"
       },
       {
@@ -212,24 +227,34 @@
         "path": "tests/test_callback.py"
       },
       {
-        "commits": 9,
-        "lines": 611,
+        "commits": 10,
+        "lines": 615,
         "path": "tests/test_cli.py"
       },
       {
-        "commits": 6,
-        "lines": 278,
+        "commits": 1,
+        "lines": 152,
+        "path": "tests/test_fuzz_corpus.py"
+      },
+      {
+        "commits": 7,
+        "lines": 280,
         "path": "tests/test_grok.py"
       },
       {
-        "commits": 5,
-        "lines": 260,
+        "commits": 6,
+        "lines": 262,
         "path": "tests/test_store.py"
       },
       {
-        "commits": 6,
-        "lines": 321,
+        "commits": 7,
+        "lines": 323,
         "path": "tests/test_validation.py"
+      },
+      {
+        "commits": 1,
+        "lines": 1588,
+        "path": "uv.lock"
       },
       {
         "commits": 1,
@@ -242,9 +267,9 @@
     "level": "low",
     "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
   },
-  "generatedAt": "2026-12-08T07:40:10.948Z",
+  "generatedAt": "2026-12-08T07:41:47.944Z",
   "generatedFrom": {
-    "commit": "8dbe38d4f51087ed1c683a721273df3c67929c6d"
+    "commit": "b79f44ea61f1777072132ff325511726d49f3773"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -265,7 +290,7 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "both",
-    "headDate": "2026-12-07T11:39:59-05:00",
+    "headDate": "2026-12-08T02:40:31-05:00",
     "inScopeFiles": 33,
     "pinnedStart": null,
     "priorFloor": "fallen",
@@ -274,7 +299,7 @@
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-10T16:39:59.000Z",
+    "since": "2026-06-11T07:40:31.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

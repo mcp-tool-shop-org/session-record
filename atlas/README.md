@@ -1,6 +1,6 @@
 # session-record: how it works
 
-Mapped at 2026-12-08 from commit 8dbe38d by Atlas 1.28.0.
+Mapped at 2026-12-08 from commit b79f44e by Atlas 1.28.0.
 
 ## What this is
 
@@ -8,15 +8,9 @@ A private Python package that stores a session as addresses a later turn can ope
 
 5 parts, mostly Python (14 files). Work enters through 3 doors; the busiest is CI, which reaches 3 parts. People run session-record.
 
-## What changed since 2026-12-05 (5b7b0ef)
+## What changed since 2026-12-08 (8dbe38d)
 
-- fuzz now imports src.
-- tests now imports fuzz.
-- CI's push trigger now also names `**/*.md` and `LICENSE`.
-- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`47 19 * * 1`), Monday at 19:47 UTC; or by hand. It runs no file this map can see.
-- README.md is now also read by tests/test_fuzz_corpus.py.
-- fuzz is a new part, drawn from `fuzz/**`.
-- 7 files added and 10 changed content, across 5 parts.
+Nothing structural changed since 2026-12-08; 1 file changed content.
 
 ## What comes in
 

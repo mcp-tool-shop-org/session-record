@@ -47,64 +47,64 @@
           "failurePaths": [
             {
               "kind": "except",
-              "line": 28
+              "line": 27
             },
             {
               "in": "_exercise_transcript",
               "kind": "except",
-              "line": 71
+              "line": 70
             },
             {
               "in": "_exercise_transcript",
               "kind": "except",
-              "line": 85
+              "line": 84
             },
             {
               "in": "_exercise_addresses",
               "kind": "except",
-              "line": 97
+              "line": 96
             },
             {
               "in": "_exercise_addresses",
               "kind": "except",
-              "line": 104
+              "line": 103
             },
             {
               "in": "_exercise_addresses",
               "kind": "except",
-              "line": 110
+              "line": 109
             },
             {
               "in": "_exercise_structured_session",
               "kind": "except",
-              "line": 117
+              "line": 116
             },
             {
               "in": "_exercise_structured_session",
               "kind": "except",
-              "line": 147
+              "line": 146
             },
             {
               "in": "_exercise_find_and_cli",
               "kind": "except",
-              "line": 162
+              "line": 161
             },
             {
               "in": "_exercise_find_and_cli",
               "kind": "except",
-              "line": 174
+              "line": 173
             },
             {
               "in": "_exercise_find_and_cli",
               "kind": "except",
-              "line": 180
+              "line": 179
             },
             {
               "kind": "raise",
-              "line": 209
+              "line": 208
             }
           ],
-          "hash": "a5430a76eee44cde5a1fcfcf48bd50ab002237e67d95dd19c3eb5c8686b99d9e",
+          "hash": "f209765b31ee0969dff309fbe6924a3cd0a7096b65b48988ab60480c80efbe01",
           "importsFiles": [
             "src/session_record/__main__.py",
             "src/session_record/grok.py",
@@ -2309,7 +2309,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "8dbe38d4f51087ed1c683a721273df3c67929c6d",
+    "commit": "b79f44ea61f1777072132ff325511726d49f3773",
     "tracked": 28
   },
   "landings": [
