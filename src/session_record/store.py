@@ -419,10 +419,9 @@ class RecordStore:
     ) -> dict[str, Any]:
         """Table of contents. Turn previews stay out unless an outline page is asked for."""
         session_id = check_id(session_id, label="session id")
-        if outline_offset < 0 or outline_limit < 0:
-            raise RecordError("bad_page", "outline_offset and outline_limit must be >= 0.")
-        if outline_limit > OUTLINE_MAX:
-            raise RecordError("bad_page", f"outline_limit must be <= {OUTLINE_MAX}.")
+        _check_offset(outline_offset, "outline_offset")
+        if not 0 <= outline_limit <= OUTLINE_MAX:
+            raise RecordError("bad_page", f"outline_limit must be from 0 to {OUTLINE_MAX}.")
         self.initialize()
         with self._connect() as connection:
             session = connection.execute(
@@ -567,8 +566,7 @@ class RecordStore:
         """List filed sessions, newest first. This is the way back to an older one."""
         if limit < 1 or limit > 100:
             raise RecordError("bad_page", "limit must be from 1 to 100.")
-        if offset < 0:
-            raise RecordError("bad_page", "offset must be >= 0.")
+        _check_offset(offset)
         self.initialize()
         query = """
             SELECT
@@ -631,10 +629,9 @@ class RecordStore:
         """
         if limit < 1 or limit > FIND_MAX:
             raise RecordError("bad_page", f"limit must be from 1 to {FIND_MAX}.")
-        if offset < 0:
-            raise RecordError("bad_page", "offset must be >= 0.")
-        match = _fts_query(query)
-        needle = " ".join(query.split()).casefold()
+        _check_offset(offset)
+        needle = _search_needle(query)
+        match = '"' + needle.replace('"', '""') + '"'
         project_name = project.strip() if isinstance(project, str) else ""
         self.initialize()
         statement = """
@@ -758,6 +755,16 @@ def _section_preview(session_id: str, row: sqlite3.Row) -> dict[str, Any]:
         "source": source,
         "preview": preview(row["body"]),
     }
+
+
+def _check_offset(offset: int, name: str = "offset") -> None:
+    # sqlite3 raises OverflowError when binding integers outside signed 64-bit range.
+    if (
+        isinstance(offset, bool)
+        or not isinstance(offset, int)
+        or not 0 <= offset <= _MAX_SQLITE_INT
+    ):
+        raise RecordError("bad_page", f"{name} must be an integer from 0 to {_MAX_SQLITE_INT}.")
 
 
 def _page(text: str, offset: int, limit: int) -> tuple[str, bool, int | None]:
@@ -905,13 +912,11 @@ def _search_text(
     return "\n".join(parts).casefold()
 
 
-def _fts_query(query: object) -> str:
-    if not isinstance(query, str):
+def _search_needle(query: object) -> str:
+    if not isinstance(query, str) or len(query) < 3 or not query.strip():
         raise RecordError("bad_query", "find needs at least 3 characters.")
-    cleaned = " ".join(query.split())
-    if len(cleaned) < 3:
-        raise RecordError("bad_query", "find needs at least 3 characters.")
-    return '"' + cleaned.casefold().replace('"', '""') + '"'
+    # Match the index's case folding without changing whitespace in the literal.
+    return query.casefold()
 
 
 def _find_match(connection: sqlite3.Connection, row: sqlite3.Row, needle: str) -> dict[str, Any]:
