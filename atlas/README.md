@@ -1,6 +1,6 @@
 # session-record: how it works
 
-Mapped at 2026-12-08 from commit b79f44e by Atlas 1.28.0.
+Mapped at 2027-01-01 from commit cc738a1 by Atlas 1.28.0.
 
 ## What this is
 
@@ -8,9 +8,9 @@ A private Python package that stores a session as addresses a later turn can ope
 
 5 parts, mostly Python (14 files). Work enters through 3 doors; the busiest is CI, which reaches 3 parts. People run session-record.
 
-## What changed since 2026-12-08 (8dbe38d)
+## What changed since 2026-12-08 (b79f44e)
 
-Nothing structural changed since 2026-12-08; 1 file changed content.
+Nothing structural changed since 2026-12-08; 4 files changed content.
 
 ## What comes in
 

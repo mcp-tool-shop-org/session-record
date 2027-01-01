@@ -151,7 +151,7 @@
           "path": "LICENSE"
         },
         {
-          "hash": "3a6d7d5e2cf28aa26a25b85162a63a294ec1de07b9a2b66bc164616734c2326b",
+          "hash": "ba6a8be53093022f8f7a53b23aa0c768c57cf49564da9aa271421a66b1309d11",
           "path": "README.md"
         },
         {
@@ -1535,77 +1535,67 @@
             {
               "in": "session_map",
               "kind": "raise",
-              "line": 423
+              "line": 424
             },
             {
               "in": "session_map",
               "kind": "raise",
-              "line": 425
+              "line": 432
             },
             {
               "in": "session_map",
               "kind": "raise",
-              "line": 433
-            },
-            {
-              "in": "session_map",
-              "kind": "raise",
-              "line": 470
+              "line": 469
             },
             {
               "in": "refer",
               "kind": "raise",
-              "line": 503
+              "line": 502
             },
             {
               "in": "refer",
               "kind": "raise",
-              "line": 519
+              "line": 518
             },
             {
               "in": "refer",
               "kind": "raise",
-              "line": 541
+              "line": 540
             },
             {
               "in": "list_sessions",
               "kind": "raise",
-              "line": 569
+              "line": 568
             },
             {
               "in": "list_sessions",
               "kind": "raise",
-              "line": 571
-            },
-            {
-              "in": "list_sessions",
-              "kind": "raise",
-              "line": 595
+              "line": 593
             },
             {
               "in": "find",
               "kind": "raise",
-              "line": 633
-            },
-            {
-              "in": "find",
-              "kind": "raise",
-              "line": 635
+              "line": 631
             },
             {
               "in": "find",
               "kind": "except",
+              "line": 658
+            },
+            {
+              "in": "find",
+              "kind": "raise",
+              "line": 659
+            },
+            {
+              "in": "find",
+              "kind": "raise",
               "line": 661
             },
             {
-              "in": "find",
+              "in": "_parse_turn",
               "kind": "raise",
-              "line": 662
-            },
-            {
-              "in": "find",
-              "kind": "raise",
-              "line": 664
+              "line": 674
             },
             {
               "in": "_parse_turn",
@@ -1630,66 +1620,61 @@
             {
               "in": "_parse_turn",
               "kind": "raise",
-              "line": 689
-            },
-            {
-              "in": "_parse_turn",
-              "kind": "raise",
-              "line": 693
+              "line": 690
             },
             {
               "in": "_parse_section",
               "kind": "raise",
-              "line": 711
+              "line": 708
             },
             {
               "in": "_parse_section",
               "kind": "raise",
-              "line": 715
+              "line": 712
             },
             {
               "in": "_parse_section",
               "kind": "raise",
-              "line": 719
+              "line": 716
             },
             {
               "in": "_parse_section",
               "kind": "raise",
-              "line": 721
+              "line": 718
             },
             {
               "in": "_parse_section",
               "kind": "raise",
-              "line": 727
+              "line": 724
+            },
+            {
+              "in": "_check_offset",
+              "kind": "raise",
+              "line": 767
             },
             {
               "in": "_page",
               "kind": "raise",
-              "line": 765
+              "line": 772
             },
             {
-              "in": "_fts_query",
+              "in": "_search_needle",
               "kind": "raise",
-              "line": 910
-            },
-            {
-              "in": "_fts_query",
-              "kind": "raise",
-              "line": 913
+              "line": 917
             },
             {
               "in": "_find_match",
               "kind": "raise",
-              "line": 932
+              "line": 937
             }
           ],
-          "hash": "e7b2b99c31a93f578193a4577262e3979825e7e4b6aa539921f780036ab0ddd2",
+          "hash": "befe012091d22a0a7508cf82edd28f61f33a3effcdf96f875ffd3faa58d0c2e3",
           "path": "src/session_record/store.py",
           "sequences": [
             {
               "calls": [
                 {
-                  "line": 807,
+                  "line": 814,
                   "name": "executemany",
                   "target": null
                 }
@@ -1702,12 +1687,12 @@
             {
               "calls": [
                 {
-                  "line": 817,
+                  "line": 824,
                   "name": "execute",
                   "target": null
                 },
                 {
-                  "line": 807,
+                  "line": 814,
                   "name": "executemany",
                   "target": null,
                   "via": "_write_callbacks"
@@ -1721,12 +1706,25 @@
             {
               "calls": [
                 {
-                  "line": 920,
+                  "line": 919,
+                  "name": "casefold",
+                  "target": null
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "_search_needle"
+            },
+            {
+              "calls": [
+                {
+                  "line": 925,
                   "name": "execute",
                   "target": null
                 },
                 {
-                  "line": 943,
+                  "line": 948,
                   "name": "splitlines",
                   "target": null,
                   "via": "_matching_line"
@@ -1740,7 +1738,7 @@
             {
               "calls": [
                 {
-                  "line": 943,
+                  "line": 948,
                   "name": "splitlines",
                   "target": null
                 }
@@ -1806,13 +1804,14 @@
         {
           "exports": [
             "test_find_pages_and_notices_a_missing_row",
+            "test_find_preserves_literal_spacing_and_quotes",
             "test_find_rejects_a_short_query_and_a_bad_limit",
             "test_find_reports_a_broken_index",
             "test_find_returns_the_address_and_the_matching_line",
             "test_replace_and_add_section_keep_the_index_in_step",
             "test_version_one_rows_grow_callback_entries"
           ],
-          "hash": "a957fc1fd47d51001947d095542e45ac3220157d33eae310f70091cbc01b189f",
+          "hash": "8498abd4326edc662e5e016e3ba798f2001e0f16fe1e16b33241c646d2729c68",
           "importsFiles": [
             "src/session_record/store.py"
           ],
@@ -1930,9 +1929,10 @@
             "test_pages_offsets_and_list_limit",
             "test_rejected_sessions_name_the_problem",
             "test_section_without_a_source_and_a_duplicate_name",
+            "test_sql_pages_report_bad_page_for_out_of_range_offsets",
             "test_user_turn_does_not_keep_a_tool_name"
           ],
-          "hash": "272d39fc66b53519e123f5e5d250ab2d0ea05dde44e66f306fafcdd1ea1f4615",
+          "hash": "8bc7b53c23448123eaaee56f10fe439c1eee17cfc5ef12afb1c0e5040c5482f3",
           "importsFiles": [
             "src/session_record/store.py"
           ],
@@ -2309,7 +2309,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "b79f44ea61f1777072132ff325511726d49f3773",
+    "commit": "cc738a19f8224a5b8f64961270310a57fb0c5fe5",
     "tracked": 28
   },
   "landings": [

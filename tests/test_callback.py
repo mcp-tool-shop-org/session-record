@@ -25,6 +25,21 @@ def _turn(text: str = "hello", ordinal: int = 0) -> dict:
     return {"ordinal": ordinal, "role": "user", "text": text}
 
 
+@pytest.mark.parametrize("separator", ["  ", "\t", ' "and" '])
+def test_find_preserves_literal_spacing_and_quotes(tmp_path, separator) -> None:
+    store = _store(tmp_path)
+    phrase = f"Red{separator}Fox"
+    store.file_session("alpha", "T", [_turn("intro\n" + phrase)], project="widgets")
+    store.file_session("beta", "T", [_turn("red fox")], project="widgets")
+    store.file_session("gamma", "T", [_turn(phrase)], project="other")
+
+    matches = store.find(phrase.upper(), project="widgets")["matches"]
+    assert [row["address"] for row in matches] == ["alpha/turns/0"]
+    assert matches[0]["preview"] == " ".join(phrase.split())
+    single = store.find("red fox", project="widgets")["matches"]
+    assert [row["address"] for row in single] == ["beta/turns/0"]
+
+
 def test_find_returns_the_address_and_the_matching_line(tmp_path) -> None:
     store = _store(tmp_path)
     long_line = "ZX-404 " + ("y" * 400)

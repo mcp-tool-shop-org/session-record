@@ -45,22 +45,22 @@
     "fileCounts": {
       "added": 0,
       "assigned": 0,
-      "changed": 1,
+      "changed": 4,
       "moved": 0,
-      "parts": 1,
+      "parts": 3,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-12-08; 1 file changed content.",
+        "sentence": "Nothing structural changed since 2026-12-08; 4 files changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "8dbe38d4f51087ed1c683a721273df3c67929c6d",
-      "generatedAt": "2026-12-08T07:40:10.948Z"
+      "commit": "b79f44ea61f1777072132ff325511726d49f3773",
+      "generatedAt": "2026-12-08T07:41:47.944Z"
     },
     "unchanged": true
   },
@@ -69,7 +69,7 @@
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "b79f44ea61f1777072132ff325511726d49f3773",
+  "commit": "cc738a19f8224a5b8f64961270310a57fb0c5fe5",
   "defaultBranch": "main",
   "derived": "5 parts, mostly Python (14 files). Work enters through 3 doors; the busiest is CI, which reaches 3 parts. People run session-record.",
   "doors": [
@@ -186,7 +186,7 @@
   ],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-12-08T07:41:47.944Z",
+  "generatedAt": "2027-01-01T10:03:58.187Z",
   "limits": [
     "1 write and 1 read use paths built at run time and are not named here.",
     "3 reads go to a path their caller passes, not to this repository.",

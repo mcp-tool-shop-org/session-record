@@ -193,6 +193,20 @@ def test_section_without_a_source_and_a_duplicate_name(tmp_path) -> None:
     assert missing.value.code == "not_found"
 
 
+@pytest.mark.parametrize("offset", [-1, (1 << 63) - 1, 1 << 63, 1 << 100])
+def test_sql_pages_report_bad_page_for_out_of_range_offsets(tmp_path, offset) -> None:
+    store = _store(tmp_path)
+    store.file_session("alpha", "T", [_turn()])
+    for request in (
+        lambda: store.session_map("alpha", outline_offset=offset, outline_limit=1),
+        lambda: store.list_sessions(offset=offset),
+        lambda: store.find("hello", offset=offset),
+    ):
+        with pytest.raises(RecordError) as caught:
+            request()
+        assert caught.value.code == "bad_page"
+
+
 def test_pages_offsets_and_list_limit(tmp_path) -> None:
     store = _store(tmp_path)
     long_line = "n" * (PREVIEW_LEN + 10)
