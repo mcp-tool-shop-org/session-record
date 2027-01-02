@@ -45,33 +45,24 @@
     "fileCounts": {
       "added": 0,
       "assigned": 0,
-      "changed": 11,
+      "changed": 5,
       "moved": 0,
-      "parts": 4,
+      "parts": 2,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "CI now also runs src/session_record/__main__.py and verify.py.",
-        "subjects": [
-          ".github/workflows/ci.yml",
-          "src/session_record/__main__.py",
-          "verify.py"
-        ]
-      },
-      {
         "kind": "counts",
-        "sentence": "11 files changed content, across 4 parts.",
+        "sentence": "Nothing structural changed since 2027-01-02; 5 files changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "df4a525d60470735c03bbc7673cfae583459c8c9",
-      "generatedAt": "2027-01-02T04:43:14.202Z"
+      "commit": "a524293d645e520c37f3bcdf98ce87148d8611e1",
+      "generatedAt": "2027-01-02T06:03:37.238Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [
     {
@@ -95,7 +86,7 @@
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "a524293d645e520c37f3bcdf98ce87148d8611e1",
+  "commit": "1450b7dfd979b5c374697e0f6c7fe818b6c06556",
   "defaultBranch": "main",
   "derived": "5 parts, mostly Python (15 files). Work enters through 3 doors; the busiest is CI, which reaches 4 parts. People run session-record.",
   "doors": [
@@ -219,10 +210,10 @@
   ],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2027-01-02T06:03:37.238Z",
+  "generatedAt": "2027-01-02T12:22:13.300Z",
   "limits": [
     "1 write and 1 read use paths built at run time and are not named here.",
-    "3 reads go to a path their caller passes, not to this repository.",
+    "1 read goes to a path its caller passes, not to this repository.",
     "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
   ],
   "mainDoor": ".github/workflows/ci.yml",

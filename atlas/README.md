@@ -1,6 +1,6 @@
 # session-record: how it works
 
-Mapped at 2027-01-02 from commit a524293 by Atlas 1.28.0.
+Mapped at 2027-01-02 from commit 1450b7d by Atlas 1.28.0.
 
 ## What this is
 
@@ -8,10 +8,9 @@ A private Python package that stores a session as addresses a later turn can ope
 
 5 parts, mostly Python (15 files). Work enters through 3 doors; the busiest is CI, which reaches 4 parts. People run session-record.
 
-## What changed since 2027-01-02 (df4a525)
+## What changed since 2027-01-02 (a524293)
 
-- CI now also runs src/session_record/__main__.py and verify.py.
-- 11 files changed content, across 4 parts.
+Nothing structural changed since 2027-01-02; 5 files changed content.
 
 ## What comes in
 
@@ -78,7 +77,7 @@ Read those in order to follow one pull request end to end.
 ## What this map cannot see
 
 - 1 write and 1 read use paths built at run time and are not named here.
-- 3 reads go to a path their caller passes, not to this repository.
+- 1 read goes to a path its caller passes, not to this repository.
 - Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions.
 
 Regenerate with `npx --yes @dogfood-lab/atlas map`.
