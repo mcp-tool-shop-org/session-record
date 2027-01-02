@@ -71,6 +71,7 @@ def test_handoff_files_turns_and_skips_reasoning(tmp_path) -> None:
     )
 
     assert filed["host"] == "grok"
+    assert filed["transcript_path"] == str(path)
     assert filed["started_at"] == "2026-04-01T00:00:00+00:00"
     assert filed["turn_count"] == 5
     assert [row["address"] for row in filed["outline"]] == [
@@ -164,7 +165,9 @@ def test_parser_shapes(tmp_path) -> None:
     assert turns[6]["text"] == "read_file"
 
     path = tmp_path / "only_system.jsonl"
-    path.write_text(_transcript({"type": "system", "content": "no turns here at all"}), encoding="utf-8")
+    path.write_text(
+        _transcript({"type": "system", "content": "no turns here at all"}), encoding="utf-8"
+    )
     store = RecordStore(tmp_path / "record.sqlite")
     with pytest.raises(RecordError) as caught:
         file_grok_transcript(store, "alpha", "Empty", str(path))
@@ -183,22 +186,65 @@ def test_parser_shapes(tmp_path) -> None:
         ([_line({"type": "assistant", "content": []})], "assistant content"),
         ([_line({"type": "assistant", "content": "hi", "tool_calls": "nope"})], "tool_calls"),
         ([_line({"type": "assistant", "content": "hi", "tool_calls": ["x"]})], "not an object"),
-        ([_line({"type": "assistant", "content": "hi", "tool_calls": [{"id": "a"}]})], "without a name"),
         (
-            [_line({"type": "assistant", "content": "hi", "tool_calls": [{"name": "read_file", "arguments": 1}]})],
+            [_line({"type": "assistant", "content": "hi", "tool_calls": [{"id": "a"}]})],
+            "without a name",
+        ),
+        (
+            [
+                _line(
+                    {
+                        "type": "assistant",
+                        "content": "hi",
+                        "tool_calls": [{"name": "mcp/read_file"}],
+                    }
+                )
+            ],
+            "invalid tool name",
+        ),
+        (
+            [_line({"type": "assistant", "content": "hi", "tool_calls": [{"name": "has space"}]})],
+            "invalid tool name",
+        ),
+        (
+            [_line({"type": "assistant", "content": "hi", "tool_calls": [{"name": "x" * 81}]})],
+            "invalid tool name",
+        ),
+        (
+            [
+                _line(
+                    {
+                        "type": "assistant",
+                        "content": "hi",
+                        "tool_calls": [{"name": "read_file", "arguments": 1}],
+                    }
+                )
+            ],
             "tool arguments",
         ),
         ([_line({"type": "tool_result", "content": "orphan result text"})], "does not match"),
         (
             [
-                _line({"type": "assistant", "content": "", "tool_calls": [{"id": "c", "name": "read_file", "arguments": "abc"}]}),
+                _line(
+                    {
+                        "type": "assistant",
+                        "content": "",
+                        "tool_calls": [{"id": "c", "name": "read_file", "arguments": "abc"}],
+                    }
+                ),
                 _line({"type": "tool_result", "tool_call_id": "c", "content": 1}),
             ],
             "tool result must be text",
         ),
         (
             [
-                _line({"type": "assistant", "content": "", "tool_calls": [{"id": 7, "name": "read_file", "arguments": "abc"}]}),
+                _line(
+                    {
+                        "type": "assistant",
+                        "content": "",
+                        "tool_calls": [{"id": 7, "name": "read_file", "arguments": "abc"}],
+                    }
+                ),
                 _line({"type": "tool_result", "tool_call_id": "7", "content": "later result"}),
             ],
             "does not match",

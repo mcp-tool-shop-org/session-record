@@ -43,26 +43,35 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 1,
+      "added": 0,
       "assigned": 0,
-      "changed": 1,
+      "changed": 11,
       "moved": 0,
-      "parts": 2,
+      "parts": 4,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "door",
+        "sentence": "CI now also runs src/session_record/__main__.py and verify.py.",
+        "subjects": [
+          ".github/workflows/ci.yml",
+          "src/session_record/__main__.py",
+          "verify.py"
+        ]
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2027-01-01; 1 file added and 1 changed content.",
+        "sentence": "11 files changed content, across 4 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "cc738a19f8224a5b8f64961270310a57fb0c5fe5",
-      "generatedAt": "2027-01-01T10:03:58.187Z"
+      "commit": "df4a525d60470735c03bbc7673cfae583459c8c9",
+      "generatedAt": "2027-01-02T04:43:14.202Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [
     {
@@ -86,9 +95,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "df4a525d60470735c03bbc7673cfae583459c8c9",
+  "commit": "a524293d645e520c37f3bcdf98ce87148d8611e1",
   "defaultBranch": "main",
-  "derived": "5 parts, mostly Python (15 files). Work enters through 3 doors; the busiest is CI, which reaches 3 parts. People run session-record.",
+  "derived": "5 parts, mostly Python (15 files). Work enters through 3 doors; the busiest is CI, which reaches 4 parts. People run session-record.",
   "doors": [
     {
       "checks": [],
@@ -101,6 +110,16 @@
       "pushes": false,
       "reach": [
         {
+          "boundary": "root",
+          "depth": 0,
+          "files": 1
+        },
+        {
+          "boundary": "src",
+          "depth": 0,
+          "files": 5
+        },
+        {
           "boundary": "tests",
           "depth": 0,
           "files": 8
@@ -109,17 +128,14 @@
           "boundary": "fuzz",
           "depth": 1,
           "files": 1
-        },
-        {
-          "boundary": "src",
-          "depth": 1,
-          "files": 5
         }
       ],
       "runs": [
+        "src/session_record/__main__.py",
+        "verify.py",
         "tests/"
       ],
-      "runsCount": 1,
+      "runsCount": 3,
       "runsMore": 0,
       "sends": [
         "uploads coverage to Codecov"
@@ -203,7 +219,7 @@
   ],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2027-01-02T04:43:14.202Z",
+  "generatedAt": "2027-01-02T06:03:37.238Z",
   "limits": [
     "1 write and 1 read use paths built at run time and are not named here.",
     "3 reads go to a path their caller passes, not to this repository.",
@@ -221,14 +237,14 @@
   "readers": [],
   "repo": "mcp-tool-shop-org/session-record",
   "sequences": [],
-  "startDoor": "pyproject.toml#session-record",
+  "startDoor": ".github/workflows/ci.yml",
   "startHere": [
+    ".github/workflows/ci.yml",
     "src/session_record/__main__.py",
     "src/session_record/server.py",
     "src/session_record/grok.py",
     "src/session_record/store.py"
   ],
-  "startReason": "This path follows session-record (a command people run) from its entry, since CI runs only tests.",
   "summary": "A private Python package that stores a session as addresses a later turn can open.",
   "summaryFrom": "person",
   "testFiles": 8,
@@ -241,8 +257,6 @@
   "unreadFiles": 0,
   "unreadNote": [],
   "untested": [],
-  "untestedNote": [
-    "verify.py runs in no workflow."
-  ],
+  "untestedNote": [],
   "written": 0
 }

@@ -145,9 +145,15 @@ def test_add_section_after_filing(tmp_path) -> None:
 
 def test_list_is_newest_first_and_can_filter_by_project(tmp_path) -> None:
     store = _store(tmp_path)
-    store.file_session("a", "First", [TURNS[0]], project="widgets", started_at="2026-01-01T00:00:00+00:00")
-    store.file_session("b", "Second", [TURNS[0]], project="other", started_at="2026-03-01T00:00:00+00:00")
-    store.file_session("c", "Third", [TURNS[0]], project="widgets", started_at="2026-02-01T00:00:00+00:00")
+    store.file_session(
+        "a", "First", [TURNS[0]], project="widgets", started_at="2026-01-01T00:00:00+00:00"
+    )
+    store.file_session(
+        "b", "Second", [TURNS[0]], project="other", started_at="2026-03-01T00:00:00+00:00"
+    )
+    store.file_session(
+        "c", "Third", [TURNS[0]], project="widgets", started_at="2026-02-01T00:00:00+00:00"
+    )
     connection = sqlite3.connect(store.path)
     connection.executemany(
         "UPDATE sessions SET filed_at = ? WHERE id = ?",
@@ -170,6 +176,26 @@ def test_list_is_newest_first_and_can_filter_by_project(tmp_path) -> None:
     widgets = store.list_sessions(project="widgets")
     assert [row["session_id"] for row in widgets["sessions"]] == ["a", "c"]
     assert widgets["sessions"][0]["address"] == "a"
+
+
+def test_list_sessions_trims_project_filter(tmp_path) -> None:
+    store = _store(tmp_path)
+    store.file_session("a", "First", [TURNS[0]], project=" widgets ")
+    store.file_session("b", "Second", [TURNS[0]], project="other")
+
+    trimmed = store.list_sessions(project="  widgets  ")
+    assert [row["session_id"] for row in trimmed["sessions"]] == ["a"]
+
+    blank = store.list_sessions(project="   ")
+    assert {row["session_id"] for row in blank["sessions"]} == {"a", "b"}
+
+
+def test_file_session_rejects_invalid_outline_limit(tmp_path) -> None:
+    store = _store(tmp_path)
+    for bad_limit in (-1, 21):
+        with pytest.raises(RecordError) as caught:
+            store.file_session("alpha", "T", [TURNS[0]], outline_limit=bad_limit)
+        assert caught.value.code == "bad_page"
 
 
 def test_replace_is_explicit(tmp_path) -> None:

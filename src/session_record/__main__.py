@@ -99,7 +99,9 @@ def _handoff(args: list[str]) -> int:
             "bad_host",
             "This version reads a Grok chat_history.jsonl. Use host grok.",
         )
-    flags = _flags(rest, valued=("--project", "--sections", "--started-at"), switches=("--replace",))
+    flags = _flags(
+        rest, valued=("--project", "--sections", "--started-at"), switches=("--replace",)
+    )
     sections: list[Any] = []
     if "--sections" in flags:
         loaded = _read_json(flags["--sections"], label="The sections file")
@@ -173,9 +175,7 @@ def _map(args: list[str]) -> int:
             outline_offset=_integer(
                 flags.get("--outline-offset"), flag="--outline-offset", default=0
             ),
-            outline_limit=_integer(
-                flags.get("--outline-limit"), flag="--outline-limit", default=0
-            ),
+            outline_limit=_integer(flags.get("--outline-limit"), flag="--outline-limit", default=0),
         )
     )
 
@@ -312,9 +312,7 @@ _FILE_USAGE = (
     "[--project P] [--host H] [--started-at T] [--replace]"
 )
 
-_SECTION_USAGE = (
-    "usage: session-record section SESSION_ID SLUG KIND TITLE BODY [--source N]"
-)
+_SECTION_USAGE = "usage: session-record section SESSION_ID SLUG KIND TITLE BODY [--source N]"
 
 
 if __name__ == "__main__":

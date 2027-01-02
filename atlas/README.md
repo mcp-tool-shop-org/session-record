@@ -1,27 +1,28 @@
 # session-record: how it works
 
-Mapped at 2027-01-02 from commit df4a525 by Atlas 1.28.0.
+Mapped at 2027-01-02 from commit a524293 by Atlas 1.28.0.
 
 ## What this is
 
 A private Python package that stores a session as addresses a later turn can open. (written by a person)
 
-5 parts, mostly Python (15 files). Work enters through 3 doors; the busiest is CI, which reaches 3 parts. People run session-record.
+5 parts, mostly Python (15 files). Work enters through 3 doors; the busiest is CI, which reaches 4 parts. People run session-record.
 
-## What changed since 2027-01-01 (cc738a1)
+## What changed since 2027-01-02 (df4a525)
 
-Nothing structural changed since 2027-01-01; 1 file added and 1 changed content.
+- CI now also runs src/session_record/__main__.py and verify.py.
+- 11 files changed content, across 4 parts.
 
 ## What comes in
 
-1. **CI.** On a pull request to main; on a push to main except when only **/*.md or LICENSE change; or by hand. Runs tests/.
+1. **CI.** On a pull request to main; on a push to main except when only **/*.md or LICENSE change; or by hand. Runs src/session_record/__main__.py, verify.py and tests/.
 2. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`47 19 * * 1`), Monday at 19:47 UTC; or by hand. Runs no file this map can see.
 3. **session-record** (a command people run). Runs src/session_record/__main__.py.
 
 ## What happens through CI
 
-1. The workflow runs tests/ in tests.
-2. That reaches fuzz (1 file) and src (5 files).
+1. The workflow runs verify.py in the repository root, src/session_record/__main__.py in src and tests/ in tests.
+2. That reaches fuzz (1 file).
 3. It uploads coverage to Codecov.
 
 ## Who reads the results
@@ -52,8 +53,6 @@ Window: 180 days; a pair counts from 3 shared commits, since the window holds fe
 
 Every code part is imported by at least one test.
 
-verify.py runs in no workflow.
-
 ## Written but never read
 
 No place this map can see is written, so none goes unread.
@@ -72,9 +71,9 @@ People write .github/ and the repository root; 1 write with a path built at run 
 
 ## Where to start
 
-src/session_record/__main__.py → src/session_record/server.py → src/session_record/grok.py → src/session_record/store.py
+.github/workflows/ci.yml → src/session_record/__main__.py → src/session_record/server.py → src/session_record/grok.py → src/session_record/store.py
 
-Read those in order to follow one run of session-record end to end. This path follows session-record (a command people run) from its entry, since CI runs only tests.
+Read those in order to follow one pull request end to end.
 
 ## What this map cannot see
 

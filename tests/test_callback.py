@@ -40,6 +40,44 @@ def test_find_preserves_literal_spacing_and_quotes(tmp_path, separator) -> None:
     assert [row["address"] for row in single] == ["beta/turns/0"]
 
 
+def test_find_indexes_text_after_embedded_nul_and_literal_nul_queries(tmp_path) -> None:
+    store = _store(tmp_path)
+    turn_text = "prefix\x00ZX-404\nsecond line"
+    section_body = "head\x00SEC-909"
+    store.file_session(
+        "alpha",
+        "NUL test",
+        [_turn(turn_text)],
+        project="widgets",
+        sections=[
+            {
+                "slug": "nul-sec",
+                "kind": "note",
+                "title": "NUL Section",
+                "body": section_body,
+                "source_ordinal": 0,
+            }
+        ],
+    )
+
+    turn_hits = store.find("ZX-404", project="widgets")["matches"]
+    assert [row["address"] for row in turn_hits] == ["alpha/turns/0"]
+    assert "ZX-404" in turn_hits[0]["preview"]
+
+    section_hits = store.find("SEC-909", project="widgets")["matches"]
+    assert [row["address"] for row in section_hits] == ["alpha/sections/nul-sec"]
+    assert "SEC-909" in section_hits[0]["preview"]
+
+    literal_nul = store.find("prefix\x00ZX-404", project="widgets")["matches"]
+    assert [row["address"] for row in literal_nul] == ["alpha/turns/0"]
+
+    # Escaping NUL must not merge or space-separate adjacent tokens.
+    assert store.find("prefixZX-404", project="widgets")["matches"] == []
+    assert store.find("prefix ZX-404", project="widgets")["matches"] == []
+    assert store.refer("alpha/turns/0")["text"] == turn_text
+    assert store.refer("alpha/sections/nul-sec")["body"] == section_body
+
+
 def test_find_returns_the_address_and_the_matching_line(tmp_path) -> None:
     store = _store(tmp_path)
     long_line = "ZX-404 " + ("y" * 400)
@@ -105,7 +143,9 @@ def test_find_returns_the_address_and_the_matching_line(tmp_path) -> None:
     )
     assert other["session_id"] == "beta"
     assert {row["session_id"] for row in store.find("ZX-404")["matches"]} == {"alpha", "beta"}
-    assert [row["session_id"] for row in store.find("ZX-404", project="other")["matches"]] == ["beta"]
+    assert [row["session_id"] for row in store.find("ZX-404", project="other")["matches"]] == [
+        "beta"
+    ]
 
     connection = sqlite3.connect(store.path)
     row = connection.execute(

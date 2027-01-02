@@ -49,12 +49,18 @@ jobs:
       - name: Lint
         run: uv run --frozen ruff check
 
+      - name: Check formatting
+        run: uv run --frozen ruff format --check
+
       - name: Audit installed packages
         run: uv run --frozen pip-audit --skip-editable
 
       - name: Run tests
         id: tests
         run: uv run --frozen pytest -W error --cov-report=xml --junitxml=junit.xml
+
+      - name: Build wheel and smoke CLI
+        run: uv run --frozen python verify.py --skip-tests
 
       - name: Save coverage for Codecov
         if: ${{ env.COVERAGE_LEG == 'true' }}
