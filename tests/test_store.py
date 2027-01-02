@@ -257,3 +257,26 @@ def test_bad_address_names_the_three_forms(tmp_path) -> None:
     assert "session id" in message
     assert "session/turns/N" in message
     assert "session/sections/slug" in message
+
+
+def test_store_applies_owner_only_permissions_on_posix(tmp_path, monkeypatch) -> None:
+    import os
+    import stat
+
+    from session_record import store as store_mod
+
+    db_dir = tmp_path / "private_dir"
+    db_path = db_dir / "record.sqlite"
+    if os.name == "posix":
+        store = RecordStore(db_path)
+        store.initialize()
+        assert stat.S_IMODE(db_dir.stat().st_mode) == 0o700
+        assert stat.S_IMODE(db_path.stat().st_mode) == 0o600
+    else:
+        recorded: list[tuple[str, int]] = []
+        monkeypatch.setattr(store_mod, "_IS_POSIX", True)
+        monkeypatch.setattr(os, "chmod", lambda p, mode: recorded.append((str(p), mode)))
+        store = RecordStore(db_path)
+        store.initialize()
+        assert (str(db_dir), 0o700) in recorded
+        assert (str(db_path), 0o600) in recorded

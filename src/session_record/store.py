@@ -11,6 +11,7 @@ until a later local embedder assigns a vector id for that same row.
 
 from __future__ import annotations
 
+import os
 import re
 import sqlite3
 from collections.abc import Iterator
@@ -219,22 +220,54 @@ def _is_busy(exc: sqlite3.Error) -> bool:
     )
 
 
+_IS_POSIX = os.name == "posix"
+
+
+def _restrict_owner_only(path: Path, mode: int) -> None:
+    """Apply owner-only permissions on POSIX hosts (no-op on Windows)."""
+    if not _IS_POSIX:
+        return
+    try:
+        os.chmod(path, mode)
+    except OSError:
+        pass
+
+
+def _harden_store_permissions(db_path: Path, *, created_dir: bool) -> None:
+    """Ensure newly created storage dir (0700) and SQLite files (0600) are owner-only on POSIX."""
+    if created_dir:
+        _restrict_owner_only(db_path.parent, 0o700)
+    for candidate in (
+        db_path,
+        db_path.with_name(f"{db_path.name}-wal"),
+        db_path.with_name(f"{db_path.name}-shm"),
+    ):
+        if candidate.exists():
+            _restrict_owner_only(candidate, 0o600)
+
+
 class RecordStore:
     def __init__(self, path: Path) -> None:
         self.path = Path(path)
 
     @contextmanager
     def _connect(self, *, write: bool = False) -> Iterator[sqlite3.Connection]:
-        self.path.parent.mkdir(parents=True, exist_ok=True)
+        parent = self.path.parent
+        existed_before = parent.exists()
+        parent.mkdir(parents=True, exist_ok=True)
+        if not existed_before:
+            _restrict_owner_only(parent, 0o700)
         try:
             # The connection context rolls back on body AND commit failure.
             with closing(sqlite3.connect(self.path)) as connection, connection:
+                _harden_store_permissions(self.path, created_dir=not existed_before)
                 connection.row_factory = sqlite3.Row
                 connection.execute("PRAGMA foreign_keys = ON")
                 if write:
                     # Reserve the writer before checking IDs or assigning positions.
                     connection.execute("BEGIN IMMEDIATE")
                 yield connection
+            _harden_store_permissions(self.path, created_dir=False)
         except sqlite3.Error as exc:
             if _is_busy(exc):
                 raise RecordError("store_busy", "The record store is busy. Retry shortly.") from exc
