@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from session_record.grok import file_grok_transcript
+from session_record.grok import _read_regular_utf8, file_grok_transcript
 from session_record.store import RecordError, RecordStore
 
 
@@ -240,10 +240,12 @@ def _flags(
 
 
 def _read_json(path: str, *, label: str) -> Any:
-    try:
-        text = Path(path).read_text(encoding="utf-8")
-    except UnicodeDecodeError as exc:
-        raise RecordError("bad_file", f"{label} must be UTF-8.") from exc
+    text = _read_regular_utf8(
+        Path(path),
+        error_code="bad_file",
+        label=label,
+        original_path=path,
+    )
     try:
         return json.loads(text)
     except json.JSONDecodeError as exc:
