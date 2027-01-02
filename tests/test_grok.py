@@ -345,3 +345,66 @@ def test_handoff_rejects_directories_symlinks_non_regular_and_oversized_files(tm
             file_grok_transcript(store, "fifo-test", "T", str(fifo))
         assert fifo_err.value.code == "bad_transcript"
         assert "not a regular file" in str(fifo_err.value)
+
+
+def test_handoff_toctou_and_read_error_branches(tmp_path, monkeypatch) -> None:
+    import os
+    import stat
+
+    store = RecordStore(tmp_path / "record.sqlite")
+    sample = tmp_path / "sample.jsonl"
+    sample.write_text(_transcript({"type": "user", "content": "hello"}), encoding="utf-8")
+
+    # 1. os.open raises OSError after lstat succeeds (TOCTOU race / permission error)
+    def fail_open(*_args, **_kwargs):
+        raise PermissionError("denied")
+
+    with monkeypatch.context() as mp:
+        mp.setattr(os, "open", fail_open)
+        with pytest.raises(RecordError) as open_err:
+            file_grok_transcript(store, "open-err", "T", str(sample))
+        assert open_err.value.code == "bad_transcript"
+        assert "Could not read" in str(open_err.value)
+
+    # 2. os.fstat reports a non-regular file after open
+    real_fstat = os.fstat
+
+    class _FakeStat:
+        def __init__(self, st_mode: int, st_size: int) -> None:
+            self.st_mode = st_mode
+            self.st_size = st_size
+
+    with monkeypatch.context() as mp:
+        mp.setattr(os, "fstat", lambda _fd: _FakeStat(stat.S_IFIFO | 0o600, 0))
+        with pytest.raises(RecordError) as fstat_mode_err:
+            file_grok_transcript(store, "fstat-mode", "T", str(sample))
+        assert fstat_mode_err.value.code == "bad_transcript"
+        assert "not a regular file" in str(fstat_mode_err.value)
+
+    # 3. os.fstat reports size exceeding max_bytes after lstat passed
+    with monkeypatch.context() as mp:
+        mp.setattr(os, "fstat", lambda _fd: _FakeStat(stat.S_IFREG | 0o600, 10_000))
+        with pytest.raises(RecordError) as fstat_size_err:
+            file_grok_transcript(store, "fstat-size", "T", str(sample), max_bytes=512)
+        assert fstat_size_err.value.code == "bad_transcript"
+        assert "512-byte limit" in str(fstat_size_err.value)
+
+    # 4. Streaming read yields more bytes than max_bytes even when stat reported small size
+    with monkeypatch.context() as mp:
+        mp.setattr(os, "fstat", lambda fd: _FakeStat(real_fstat(fd).st_mode, 0))
+        mp.setattr(os, "read", lambda _fd, n: b"a" * n)
+        with pytest.raises(RecordError) as stream_size_err:
+            file_grok_transcript(store, "stream-size", "T", str(sample), max_bytes=64)
+        assert stream_size_err.value.code == "bad_transcript"
+        assert "64-byte limit" in str(stream_size_err.value)
+
+    # 5. os.read raises OSError mid-read
+    def fail_read(_fd, _n):
+        raise OSError("disk read failed")
+
+    with monkeypatch.context() as mp:
+        mp.setattr(os, "read", fail_read)
+        with pytest.raises(RecordError) as read_err:
+            file_grok_transcript(store, "read-err", "T", str(sample))
+        assert read_err.value.code == "bad_transcript"
+        assert "Could not read" in str(read_err.value)
