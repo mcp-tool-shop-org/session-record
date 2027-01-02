@@ -1,16 +1,16 @@
 # session-record: how it works
 
-Mapped at 2027-01-01 from commit cc738a1 by Atlas 1.28.0.
+Mapped at 2027-01-02 from commit df4a525 by Atlas 1.28.0.
 
 ## What this is
 
 A private Python package that stores a session as addresses a later turn can open. (written by a person)
 
-5 parts, mostly Python (14 files). Work enters through 3 doors; the busiest is CI, which reaches 3 parts. People run session-record.
+5 parts, mostly Python (15 files). Work enters through 3 doors; the busiest is CI, which reaches 3 parts. People run session-record.
 
-## What changed since 2026-12-08 (b79f44e)
+## What changed since 2027-01-01 (cc738a1)
 
-Nothing structural changed since 2026-12-08; 4 files changed content.
+Nothing structural changed since 2027-01-01; 1 file added and 1 changed content.
 
 ## What comes in
 
@@ -42,7 +42,9 @@ CI writes nothing this map can see.
 
 ## What tends to change together
 
-No two source files changed together often enough to name.
+- **tests/test_cli.py** and **tests/test_validation.py** changed together in 4 of 6 commits, inside the tests part.
+
+Confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions.
 
 Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits.
 
