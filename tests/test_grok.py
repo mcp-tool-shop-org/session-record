@@ -298,3 +298,50 @@ def test_file_errors_and_mcp_handoff(tmp_path, monkeypatch) -> None:
     missing_handoff = server.record_handoff("beta", "T", str(missing))
     assert missing_handoff["error"]["code"] == "bad_transcript"
     assert str(missing) in missing_handoff["error"]["message"]
+
+
+def test_handoff_rejects_directories_symlinks_non_regular_and_oversized_files(tmp_path) -> None:
+    import os
+
+    store = RecordStore(tmp_path / "record.sqlite")
+
+    # 1. Directory is not a regular file
+    sub = tmp_path / "subdir"
+    sub.mkdir()
+    with pytest.raises(RecordError) as dir_err:
+        file_grok_transcript(store, "dir-test", "T", str(sub))
+    assert dir_err.value.code == "bad_transcript"
+    assert "not a regular file" in str(dir_err.value)
+
+    # 2. Oversized file is rejected before loading into memory
+    big = tmp_path / "big.jsonl"
+    big.write_text(_transcript({"type": "user", "content": "x" * 2048}), encoding="utf-8")
+    with pytest.raises(RecordError) as size_err:
+        file_grok_transcript(store, "big-test", "T", str(big), max_bytes=256)
+    assert size_err.value.code == "bad_transcript"
+    assert "256-byte limit" in str(size_err.value)
+
+    # 3. Symlink is rejected (when OS permits symlink creation)
+    target = tmp_path / "real.jsonl"
+    target.write_text(_transcript({"type": "user", "content": "hello"}), encoding="utf-8")
+    link = tmp_path / "link.jsonl"
+    created_link = False
+    try:
+        os.symlink(target, link)
+        created_link = True
+    except OSError:
+        pass
+    if created_link:
+        with pytest.raises(RecordError) as sym_err:
+            file_grok_transcript(store, "sym-test", "T", str(link))
+        assert sym_err.value.code == "bad_transcript"
+        assert "symbolic links" in str(sym_err.value)
+
+    # 4. FIFO / named pipe is rejected without hanging (POSIX)
+    if hasattr(os, "mkfifo"):
+        fifo = tmp_path / "pipe.jsonl"
+        os.mkfifo(fifo)
+        with pytest.raises(RecordError) as fifo_err:
+            file_grok_transcript(store, "fifo-test", "T", str(fifo))
+        assert fifo_err.value.code == "bad_transcript"
+        assert "not a regular file" in str(fifo_err.value)

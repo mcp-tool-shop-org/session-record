@@ -9,10 +9,89 @@ ordinals this parser assigns, starting at 0.
 from __future__ import annotations
 
 import json
+import os
+import stat
 from pathlib import Path
 from typing import Any
 
 from session_record.store import OUTLINE_MAX, TOOL_NAME_RE, RecordError, RecordStore
+
+MAX_TRANSCRIPT_BYTES = 16 * 1024 * 1024
+_READ_CHUNK_BYTES = 65_536
+
+
+def _read_regular_utf8(
+    path: Path,
+    *,
+    max_bytes: int = MAX_TRANSCRIPT_BYTES,
+    error_code: str = "bad_transcript",
+    label: str = "The transcript",
+    original_path: str | None = None,
+) -> str:
+    """Read a regular, non-symlink UTF-8 file up to ``max_bytes`` without blocking on FIFOs/devices."""
+    display_path = original_path if original_path is not None else str(path)
+    subject = label.lower()
+    try:
+        lst = os.lstat(path)
+    except OSError as exc:
+        raise RecordError(error_code, f"Could not read {subject} at {display_path}.") from exc
+
+    if stat.S_ISLNK(lst.st_mode):
+        raise RecordError(
+            error_code,
+            f"Could not read {subject} at {display_path}: symbolic links are not allowed.",
+        )
+    if not stat.S_ISREG(lst.st_mode):
+        raise RecordError(
+            error_code,
+            f"Could not read {subject} at {display_path}: not a regular file.",
+        )
+    if lst.st_size > max_bytes:
+        raise RecordError(error_code, f"{label} exceeds the {max_bytes}-byte limit.")
+
+    flags = (
+        os.O_RDONLY
+        | getattr(os, "O_NOFOLLOW", 0)
+        | getattr(os, "O_NONBLOCK", 0)
+        | getattr(os, "O_BINARY", 0)
+    )
+    try:
+        fd = os.open(path, flags)
+    except OSError as exc:
+        raise RecordError(error_code, f"Could not read {subject} at {display_path}.") from exc
+
+    chunks: list[bytes] = []
+    total = 0
+    try:
+        fst = os.fstat(fd)
+        if not stat.S_ISREG(fst.st_mode):
+            raise RecordError(
+                error_code,
+                f"Could not read {subject} at {display_path}: not a regular file.",
+            )
+        if fst.st_size > max_bytes:
+            raise RecordError(error_code, f"{label} exceeds the {max_bytes}-byte limit.")
+
+        while True:
+            remaining = max_bytes - total + 1
+            chunk = os.read(fd, min(_READ_CHUNK_BYTES, remaining))
+            if not chunk:
+                break
+            total += len(chunk)
+            if total > max_bytes:
+                raise RecordError(error_code, f"{label} exceeds the {max_bytes}-byte limit.")
+            chunks.append(chunk)
+    except RecordError:
+        raise
+    except OSError as exc:
+        raise RecordError(error_code, f"Could not read {subject} at {display_path}.") from exc
+    finally:
+        os.close(fd)
+
+    try:
+        return b"".join(chunks).decode("utf-8")
+    except UnicodeDecodeError as exc:
+        raise RecordError(error_code, f"{label} must be UTF-8.") from exc
 
 
 def file_grok_transcript(
@@ -25,18 +104,17 @@ def file_grok_transcript(
     sections: list[dict[str, Any]] | None = None,
     replace: bool = False,
     started_at: str | None = None,
+    max_bytes: int = MAX_TRANSCRIPT_BYTES,
 ) -> dict[str, Any]:
     """Read one chat_history.jsonl and file it. Returns the map plus an outline."""
     path = Path(transcript_path)
-    try:
-        text = path.read_text(encoding="utf-8")
-    except UnicodeDecodeError as exc:
-        raise RecordError("bad_transcript", "The transcript must be UTF-8.") from exc
-    except OSError as exc:
-        raise RecordError(
-            "bad_transcript",
-            f"Could not read the transcript at {transcript_path}.",
-        ) from exc
+    text = _read_regular_utf8(
+        path,
+        max_bytes=max_bytes,
+        error_code="bad_transcript",
+        label="The transcript",
+        original_path=transcript_path,
+    )
     turns = turns_from_grok_jsonl(text)
     mapped = store.file_session(
         session_id,
