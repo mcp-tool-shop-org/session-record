@@ -1490,191 +1490,196 @@
             {
               "in": "_connect",
               "kind": "except",
-              "line": 224
+              "line": 232
             },
             {
               "in": "_connect",
               "kind": "raise",
-              "line": 226
+              "line": 234
+            },
+            {
+              "in": "_connect",
+              "kind": "raise",
+              "line": 235
             },
             {
               "in": "file_session",
               "kind": "raise",
-              "line": 267
+              "line": 280
             },
             {
               "in": "file_session",
               "kind": "raise",
-              "line": 270
+              "line": 283
             },
             {
               "in": "file_session",
               "kind": "raise",
-              "line": 277
+              "line": 290
             },
             {
               "in": "file_session",
               "kind": "raise",
-              "line": 288
+              "line": 301
             },
             {
               "in": "add_section",
               "kind": "raise",
-              "line": 361
-            },
-            {
-              "in": "add_section",
-              "kind": "except",
-              "line": 394
+              "line": 376
             },
             {
               "in": "add_section",
               "kind": "raise",
-              "line": 395
+              "line": 410
             },
             {
               "in": "session_map",
               "kind": "raise",
-              "line": 424
+              "line": 439
             },
             {
-              "in": "session_map",
+              "in": "_session_map",
               "kind": "raise",
-              "line": 432
+              "line": 456
             },
             {
-              "in": "session_map",
+              "in": "_session_map",
               "kind": "raise",
-              "line": 469
-            },
-            {
-              "in": "refer",
-              "kind": "raise",
-              "line": 502
+              "line": 493
             },
             {
               "in": "refer",
               "kind": "raise",
-              "line": 518
+              "line": 526
             },
             {
               "in": "refer",
               "kind": "raise",
-              "line": 540
+              "line": 542
+            },
+            {
+              "in": "refer",
+              "kind": "raise",
+              "line": 564
             },
             {
               "in": "list_sessions",
               "kind": "raise",
-              "line": 568
+              "line": 592
             },
             {
               "in": "list_sessions",
               "kind": "raise",
-              "line": 593
+              "line": 617
             },
             {
               "in": "find",
               "kind": "raise",
-              "line": 631
+              "line": 655
             },
             {
               "in": "find",
               "kind": "except",
-              "line": 658
+              "line": 682
             },
             {
               "in": "find",
               "kind": "raise",
-              "line": 659
+              "line": 684
             },
             {
               "in": "find",
               "kind": "raise",
-              "line": 661
+              "line": 685
+            },
+            {
+              "in": "find",
+              "kind": "raise",
+              "line": 687
             },
             {
               "in": "_parse_turn",
               "kind": "raise",
-              "line": 674
+              "line": 700
             },
             {
               "in": "_parse_turn",
               "kind": "raise",
-              "line": 677
+              "line": 703
             },
             {
               "in": "_parse_turn",
               "kind": "raise",
-              "line": 680
+              "line": 706
             },
             {
               "in": "_parse_turn",
               "kind": "raise",
-              "line": 683
+              "line": 709
             },
             {
               "in": "_parse_turn",
-              "kind": "raise",
-              "line": 686
-            },
-            {
-              "in": "_parse_turn",
-              "kind": "raise",
-              "line": 690
-            },
-            {
-              "in": "_parse_section",
-              "kind": "raise",
-              "line": 708
-            },
-            {
-              "in": "_parse_section",
               "kind": "raise",
               "line": 712
             },
             {
-              "in": "_parse_section",
+              "in": "_parse_turn",
               "kind": "raise",
               "line": 716
             },
             {
               "in": "_parse_section",
               "kind": "raise",
-              "line": 718
+              "line": 734
             },
             {
               "in": "_parse_section",
               "kind": "raise",
-              "line": 724
+              "line": 738
+            },
+            {
+              "in": "_parse_section",
+              "kind": "raise",
+              "line": 742
+            },
+            {
+              "in": "_parse_section",
+              "kind": "raise",
+              "line": 744
+            },
+            {
+              "in": "_parse_section",
+              "kind": "raise",
+              "line": 750
             },
             {
               "in": "_check_offset",
               "kind": "raise",
-              "line": 767
+              "line": 793
             },
             {
               "in": "_page",
               "kind": "raise",
-              "line": 772
+              "line": 798
             },
             {
               "in": "_search_needle",
               "kind": "raise",
-              "line": 917
+              "line": 943
             },
             {
               "in": "_find_match",
               "kind": "raise",
-              "line": 937
+              "line": 963
             }
           ],
-          "hash": "befe012091d22a0a7508cf82edd28f61f33a3effcdf96f875ffd3faa58d0c2e3",
+          "hash": "1bfa6fcd5b54c1e241c5ed93ea334edf5d2047d205937d785e874489e0a45389",
           "path": "src/session_record/store.py",
           "sequences": [
             {
               "calls": [
                 {
-                  "line": 814,
+                  "line": 840,
                   "name": "executemany",
                   "target": null
                 }
@@ -1687,12 +1692,12 @@
             {
               "calls": [
                 {
-                  "line": 824,
+                  "line": 850,
                   "name": "execute",
                   "target": null
                 },
                 {
-                  "line": 814,
+                  "line": 840,
                   "name": "executemany",
                   "target": null,
                   "via": "_write_callbacks"
@@ -1706,7 +1711,7 @@
             {
               "calls": [
                 {
-                  "line": 919,
+                  "line": 945,
                   "name": "casefold",
                   "target": null
                 }
@@ -1719,12 +1724,12 @@
             {
               "calls": [
                 {
-                  "line": 925,
+                  "line": 951,
                   "name": "execute",
                   "target": null
                 },
                 {
-                  "line": 948,
+                  "line": 974,
                   "name": "splitlines",
                   "target": null,
                   "via": "_matching_line"
@@ -1738,7 +1743,7 @@
             {
               "calls": [
                 {
-                  "line": 948,
+                  "line": 974,
                   "name": "splitlines",
                   "target": null
                 }
@@ -1774,7 +1779,7 @@
       "testRunners": [
         "pytest"
       ],
-      "testedBy": 7,
+      "testedBy": 8,
       "unresolvedSites": 0
     },
     {
@@ -1939,6 +1944,32 @@
           "path": "tests/test_validation.py",
           "pytestStyle": true,
           "testFramework": "pytest"
+        },
+        {
+          "exports": [
+            "test_busy_commit_rolls_back_replacement_and_callbacks_before_retry",
+            "test_foreign_key_failure_is_not_a_duplicate_slug",
+            "test_invalid_filings_still_report_validation_before_lock_contention",
+            "test_writer_contention_is_structured_for_cli_and_mcp",
+            "test_writer_reservation_precedes_session_and_position_reads",
+            "workspace"
+          ],
+          "hash": "246e83bc556005e3fdf43acb46ace9601986c028be1473f70ee85e9045af602d",
+          "importOrder": [
+            "src/session_record/__init__.py",
+            "src/session_record/server.py",
+            "src/session_record/__main__.py",
+            "src/session_record/store.py"
+          ],
+          "importsFiles": [
+            "src/session_record/__init__.py",
+            "src/session_record/__main__.py",
+            "src/session_record/server.py",
+            "src/session_record/store.py"
+          ],
+          "path": "tests/test_writer_contention.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
         }
       ],
       "globs": [
@@ -2061,7 +2092,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 7
+          "files": 8
         },
         {
           "boundary": "fuzz",
@@ -2110,7 +2141,7 @@
         {
           "config": "pyproject.toml",
           "coverage": true,
-          "files": 7,
+          "files": 8,
           "job": "test",
           "junit": true,
           "runner": "pytest",
@@ -2309,8 +2340,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "cc738a19f8224a5b8f64961270310a57fb0c5fe5",
-    "tracked": 28
+    "commit": "df4a525d60470735c03bbc7673cfae583459c8c9",
+    "tracked": 29
   },
   "landings": [
     {
@@ -2346,6 +2377,6 @@
   "packageFacts": 1,
   "submodules": [],
   "symlinks": [],
-  "testFiles": 7,
+  "testFiles": 8,
   "unassigned": []
 }

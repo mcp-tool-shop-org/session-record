@@ -43,35 +43,52 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 0,
+      "added": 1,
       "assigned": 0,
-      "changed": 4,
+      "changed": 1,
       "moved": 0,
-      "parts": 3,
+      "parts": 2,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-12-08; 4 files changed content.",
+        "sentence": "Nothing structural changed since 2027-01-01; 1 file added and 1 changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "b79f44ea61f1777072132ff325511726d49f3773",
-      "generatedAt": "2026-12-08T07:41:47.944Z"
+      "commit": "cc738a19f8224a5b8f64961270310a57fb0c5fe5",
+      "generatedAt": "2027-01-01T10:03:58.187Z"
     },
     "unchanged": true
   },
-  "changesTogether": [],
+  "changesTogether": [
+    {
+      "a": "tests/test_cli.py",
+      "b": "tests/test_validation.py",
+      "either": 6,
+      "partLabels": [
+        "tests",
+        "tests"
+      ],
+      "parts": [
+        "tests",
+        "tests"
+      ],
+      "relation": "inside",
+      "shared": 4
+    }
+  ],
   "changesTogetherNote": [
+    "Confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions.",
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "cc738a19f8224a5b8f64961270310a57fb0c5fe5",
+  "commit": "df4a525d60470735c03bbc7673cfae583459c8c9",
   "defaultBranch": "main",
-  "derived": "5 parts, mostly Python (14 files). Work enters through 3 doors; the busiest is CI, which reaches 3 parts. People run session-record.",
+  "derived": "5 parts, mostly Python (15 files). Work enters through 3 doors; the busiest is CI, which reaches 3 parts. People run session-record.",
   "doors": [
     {
       "checks": [],
@@ -86,7 +103,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 7
+          "files": 8
         },
         {
           "boundary": "fuzz",
@@ -186,7 +203,7 @@
   ],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2027-01-01T10:03:58.187Z",
+  "generatedAt": "2027-01-02T04:43:14.202Z",
   "limits": [
     "1 write and 1 read use paths built at run time and are not named here.",
     "3 reads go to a path their caller passes, not to this repository.",
@@ -214,9 +231,9 @@
   "startReason": "This path follows session-record (a command people run) from its entry, since CI runs only tests.",
   "summary": "A private Python package that stores a session as addresses a later turn can open.",
   "summaryFrom": "person",
-  "testFiles": 7,
+  "testFiles": 8,
   "testedBy": {
-    "src": 7
+    "src": 8
   },
   "testedCodeParts": 1,
   "unnamedWrites": 1,

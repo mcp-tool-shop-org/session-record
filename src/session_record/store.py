@@ -14,7 +14,7 @@ from __future__ import annotations
 import re
 import sqlite3
 from collections.abc import Iterator
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -208,30 +208,43 @@ def _clean_title(value: object, *, label: str) -> str:
     return title
 
 
+def _is_busy(exc: sqlite3.Error) -> bool:
+    # Extended result codes keep the primary SQLite code in the low byte.
+    return (getattr(exc, "sqlite_errorcode", 0) & 0xff) in (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED)
+
+
 class RecordStore:
     def __init__(self, path: Path) -> None:
         self.path = Path(path)
 
     @contextmanager
-    def _connect(self) -> Iterator[sqlite3.Connection]:
+    def _connect(self, *, write: bool = False) -> Iterator[sqlite3.Connection]:
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        connection = sqlite3.connect(self.path)
         try:
-            connection.row_factory = sqlite3.Row
-            connection.execute("PRAGMA foreign_keys = ON")
-            yield connection
-            connection.commit()
-        except Exception:
-            connection.rollback()
-            raise
-        finally:
-            connection.close()
+            # The connection context rolls back on body AND commit failure.
+            with closing(sqlite3.connect(self.path)) as connection, connection:
+                connection.row_factory = sqlite3.Row
+                connection.execute("PRAGMA foreign_keys = ON")
+                if write:
+                    # Reserve the writer before checking IDs or assigning positions.
+                    connection.execute("BEGIN IMMEDIATE")
+                yield connection
+        except sqlite3.Error as exc:
+            if _is_busy(exc):
+                raise RecordError("store_busy", "The record store is busy. Retry shortly.") from exc
+            raise RecordError("store_error", "The record store operation failed.") from exc
 
     def initialize(self) -> None:
         with self._connect() as connection:
             connection.executescript(SCHEMA)
             connection.executescript(CALLBACK_SCHEMA)
             connection.executescript(CALLBACK_TRIGGERS)
+            row = connection.execute("SELECT version FROM schema_version").fetchone()
+            if row is not None and int(row["version"]) >= SCHEMA_VERSION:
+                return
+            # executescript can commit an existing transaction. Reserve only
+            # after the scripts, then recheck in case another initializer won.
+            connection.execute("BEGIN IMMEDIATE")
             row = connection.execute("SELECT version FROM schema_version").fetchone()
             if row is None:
                 connection.execute(
@@ -279,7 +292,7 @@ class RecordStore:
         filed_at = _now()
 
         self.initialize()
-        with self._connect() as connection:
+        with self._connect(write=True) as connection:
             existing = connection.execute(
                 "SELECT id FROM sessions WHERE id = ?",
                 (session_id,),
@@ -334,7 +347,9 @@ class RecordStore:
                 parsed_turns,
                 parsed_sections,
             )
-        return self.session_map(session_id)
+            # A second connection after commit could see a different replacement
+            # or report a busy failure for a write that already succeeded.
+            return self._session_map(connection, session_id, 0, 0)
 
     def add_section(
         self,
@@ -349,7 +364,7 @@ class RecordStore:
         """Attach one named section to a session that is already filed."""
         session_id = check_id(session_id, label="session id")
         self.initialize()
-        with self._connect() as connection:
+        with self._connect(write=True) as connection:
             ordinals = [
                 row["ordinal"]
                 for row in connection.execute(
@@ -374,28 +389,28 @@ class RecordStore:
                 int(position_row["next_pos"]),
                 ordinals,
             )
-            try:
-                connection.execute(
-                    """
-                    INSERT INTO sections
-                        (session_id, slug, kind, title, body, source_ordinal, position)
-                    VALUES (?, ?, ?, ?, ?, ?, ?)
-                    """,
-                    (
-                        session_id,
-                        section["slug"],
-                        section["kind"],
-                        section["title"],
-                        section["body"],
-                        section["source_ordinal"],
-                        section["position"],
-                    ),
-                )
-            except sqlite3.IntegrityError as exc:
+            inserted = connection.execute(
+                """
+                INSERT INTO sections
+                    (session_id, slug, kind, title, body, source_ordinal, position)
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(session_id, slug) DO NOTHING
+                """,
+                (
+                    session_id,
+                    section["slug"],
+                    section["kind"],
+                    section["title"],
+                    section["body"],
+                    section["source_ordinal"],
+                    section["position"],
+                ),
+            )
+            if inserted.rowcount == 0:
                 raise RecordError(
                     "section_exists",
                     f"Section {section['slug']} is already on session {session_id}.",
-                ) from exc
+                )
             session_row = connection.execute(
                 "SELECT id, title, project, host FROM sessions WHERE id = ?",
                 (session_id,),
@@ -424,51 +439,60 @@ class RecordStore:
             raise RecordError("bad_page", f"outline_limit must be from 0 to {OUTLINE_MAX}.")
         self.initialize()
         with self._connect() as connection:
-            session = connection.execute(
-                "SELECT * FROM sessions WHERE id = ?",
-                (session_id,),
-            ).fetchone()
-            if session is None:
-                raise RecordError("not_found", f"Session {session_id} is not filed.")
-            turn_count = connection.execute(
-                "SELECT COUNT(*) AS n FROM turns WHERE session_id = ?",
-                (session_id,),
-            ).fetchone()["n"]
-            sections = connection.execute(
+            return self._session_map(connection, session_id, outline_offset, outline_limit)
+
+    @staticmethod
+    def _session_map(
+        connection: sqlite3.Connection,
+        session_id: str,
+        outline_offset: int,
+        outline_limit: int,
+    ) -> dict[str, Any]:
+        session = connection.execute(
+            "SELECT * FROM sessions WHERE id = ?",
+            (session_id,),
+        ).fetchone()
+        if session is None:
+            raise RecordError("not_found", f"Session {session_id} is not filed.")
+        turn_count = connection.execute(
+            "SELECT COUNT(*) AS n FROM turns WHERE session_id = ?",
+            (session_id,),
+        ).fetchone()["n"]
+        sections = connection.execute(
+            """
+            SELECT slug, kind, title, body, source_ordinal
+            FROM sections
+            WHERE session_id = ?
+            ORDER BY position
+            """,
+            (session_id,),
+        ).fetchall()
+        tools = connection.execute(
+            """
+            SELECT tool_name, ordinal
+            FROM turns
+            WHERE session_id = ? AND tool_name != ''
+            ORDER BY ordinal
+            """,
+            (session_id,),
+        ).fetchall()
+        outline: list[dict[str, Any]] = []
+        outline_truncated = False
+        if outline_limit:
+            rows = connection.execute(
                 """
-                SELECT slug, kind, title, body, source_ordinal
-                FROM sections
-                WHERE session_id = ?
-                ORDER BY position
-                """,
-                (session_id,),
-            ).fetchall()
-            tools = connection.execute(
-                """
-                SELECT tool_name, ordinal
+                SELECT ordinal, role, tool_name, text
                 FROM turns
-                WHERE session_id = ? AND tool_name != ''
+                WHERE session_id = ?
                 ORDER BY ordinal
+                LIMIT ? OFFSET ?
                 """,
-                (session_id,),
+                (session_id, outline_limit + 1, outline_offset),
             ).fetchall()
-            outline: list[dict[str, Any]] = []
-            outline_truncated = False
-            if outline_limit:
-                rows = connection.execute(
-                    """
-                    SELECT ordinal, role, tool_name, text
-                    FROM turns
-                    WHERE session_id = ?
-                    ORDER BY ordinal
-                    LIMIT ? OFFSET ?
-                    """,
-                    (session_id, outline_limit + 1, outline_offset),
-                ).fetchall()
-                if outline_offset > 0 and not rows:
-                    raise RecordError("bad_page", "offset is past the end of this part.")
-                outline_truncated = len(rows) > outline_limit
-                outline = [_turn_preview(session_id, row) for row in rows[:outline_limit]]
+            if outline_offset > 0 and not rows:
+                raise RecordError("bad_page", "offset is past the end of this part.")
+            outline_truncated = len(rows) > outline_limit
+            outline = [_turn_preview(session_id, row) for row in rows[:outline_limit]]
         tool_index: dict[str, list[str]] = {}
         for row in tools:
             tool_index.setdefault(row["tool_name"], []).append(
@@ -656,6 +680,8 @@ class RecordStore:
             try:
                 rows = connection.execute(statement, parameters).fetchall()
             except sqlite3.OperationalError as exc:
+                if _is_busy(exc):
+                    raise
                 raise RecordError("bad_query", "That find text could not be searched.") from exc
             if offset > 0 and not rows:
                 raise RecordError("bad_page", "offset is past the end of this part.")
