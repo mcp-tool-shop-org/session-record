@@ -1,11 +1,12 @@
 """Run the tests, build a wheel, and smoke the CLI.
 
-One command for the ship gate. The wheel build uses pip's build isolation,
-which may download the build backend on a cold machine.
+One command for the ship gate. Uses `uv build` when `uv` is available and
+falls back to `pip wheel` with build isolation otherwise.
 """
 
 from __future__ import annotations
 
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -21,11 +22,22 @@ def _run(args: list[str]) -> None:
         raise SystemExit(result.returncode)
 
 
-def main() -> int:
+def _build_wheel(py: str, out_dir: str) -> None:
+    uv = shutil.which("uv")
+    if uv is not None:
+        _run([uv, "build", "--wheel", "--out-dir", out_dir, str(ROOT)])
+    else:
+        _run([py, "-m", "pip", "wheel", "--no-deps", "-w", out_dir, str(ROOT)])
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = sys.argv[1:] if argv is None else argv
+    skip_tests = "--skip-tests" in args
     py = sys.executable
-    _run([py, "-m", "pytest"])
+    if not skip_tests:
+        _run([py, "-m", "pytest"])
     with tempfile.TemporaryDirectory() as tmp:
-        _run([py, "-m", "pip", "wheel", "--no-deps", "-w", tmp, str(ROOT)])
+        _build_wheel(py, tmp)
         wheels = list(Path(tmp).glob("session_record-*.whl"))
         if len(wheels) != 1:
             print(f"expected one session_record wheel, found {len(wheels)}", file=sys.stderr)

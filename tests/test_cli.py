@@ -180,13 +180,17 @@ def test_bad_number_and_bad_file_say_what_to_fix(tmp_path, monkeypatch, capsys) 
         json.dumps({"type": "user", "content": "hello from the handoff"}) + "\n",
         encoding="utf-8",
     )
-    assert main(["handoff", "grok", "alpha", "T", str(transcript), "--sections", str(sections)]) == 1
+    assert (
+        main(["handoff", "grok", "alpha", "T", str(transcript), "--sections", str(sections)]) == 1
+    )
     error = _read(capsys)["error"]
     assert error["code"] == "bad_file"
     assert error["message"] == "The sections file is not JSON. Check line 1."
 
     sections.write_bytes(b"\xff")
-    assert main(["handoff", "grok", "alpha", "T", str(transcript), "--sections", str(sections)]) == 1
+    assert (
+        main(["handoff", "grok", "alpha", "T", str(transcript), "--sections", str(sections)]) == 1
+    )
     error = _read(capsys)["error"]
     assert error["code"] == "bad_file"
     assert error["message"] == "The sections file must be UTF-8."
@@ -445,5 +449,7 @@ def test_handoff_usage_and_bad_input(tmp_path, monkeypatch, capsys) -> None:
         json.dumps({"type": "user", "content": "hello from the handoff"}) + "\n",
         encoding="utf-8",
     )
-    assert main(["handoff", "grok", "alpha", "T", str(transcript), "--sections", str(sections)]) == 1
+    assert (
+        main(["handoff", "grok", "alpha", "T", str(transcript), "--sections", str(sections)]) == 1
+    )
     assert _read(capsys)["error"]["code"] == "bad_file"

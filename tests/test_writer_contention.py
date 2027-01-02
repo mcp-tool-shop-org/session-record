@@ -68,7 +68,8 @@ def test_writer_contention_is_structured_for_cli_and_mcp(workspace, capsys):
     assert main(args) == 0
     assert "error" not in server.record_section("sample", "second", "note", "Second", "two")
     assert peer.execute("SELECT slug, position FROM sections ORDER BY position").fetchall() == [
-        ("first", 0), ("second", 1),
+        ("first", 0),
+        ("second", 1),
     ]
 
 

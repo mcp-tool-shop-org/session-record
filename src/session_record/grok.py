@@ -12,7 +12,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from session_record.store import OUTLINE_MAX, RecordError, RecordStore
+from session_record.store import OUTLINE_MAX, TOOL_NAME_RE, RecordError, RecordStore
 
 
 def file_grok_transcript(
@@ -38,7 +38,7 @@ def file_grok_transcript(
             f"Could not read the transcript at {transcript_path}.",
         ) from exc
     turns = turns_from_grok_jsonl(text)
-    store.file_session(
+    mapped = store.file_session(
         session_id,
         title,
         turns,
@@ -47,8 +47,10 @@ def file_grok_transcript(
         started_at=started_at,
         sections=sections,
         replace=replace,
+        outline_limit=OUTLINE_MAX,
     )
-    return store.session_map(session_id, outline_limit=OUTLINE_MAX)
+    mapped["transcript_path"] = str(path)
+    return mapped
 
 
 def turns_from_grok_jsonl(text: str) -> list[dict[str, Any]]:
@@ -102,11 +104,19 @@ def _append_assistant(
         raise RecordError("bad_transcript", f"Line {line_no} tool_calls must be an array.")
     for call in tool_calls:
         if not isinstance(call, dict):
-            raise RecordError("bad_transcript", f"Line {line_no} has a tool call that is not an object.")
+            raise RecordError(
+                "bad_transcript", f"Line {line_no} has a tool call that is not an object."
+            )
         name = call.get("name")
         if not isinstance(name, str) or not name.strip():
             raise RecordError("bad_transcript", f"Line {line_no} has a tool call without a name.")
         name = name.strip()
+        if TOOL_NAME_RE.fullmatch(name) is None:
+            raise RecordError(
+                "bad_transcript",
+                f"Line {line_no} has an invalid tool name: must be 1-80 characters of "
+                "letters, digits, '_', '.', ':', or '-'.",
+            )
         call_id = call.get("id")
         if isinstance(call_id, str) and call_id and call_id not in calls:
             calls[call_id] = name
@@ -121,7 +131,9 @@ def _append_tool_result(
 ) -> None:
     call_id = item.get("tool_call_id")
     if not isinstance(call_id, str) or call_id not in calls:
-        raise RecordError("bad_transcript", f"Line {line_no} tool result does not match a tool call.")
+        raise RecordError(
+            "bad_transcript", f"Line {line_no} tool result does not match a tool call."
+        )
     content = item.get("content")
     if content is None:
         return
@@ -160,7 +172,9 @@ def _text_content(content: object, line_no: int) -> str:
                 parts.append(block)
             continue
         if not isinstance(block, dict):
-            raise RecordError("bad_transcript", f"Line {line_no} has a content block that is not text.")
+            raise RecordError(
+                "bad_transcript", f"Line {line_no} has a content block that is not text."
+            )
         text = block.get("text")
         if text is None:
             continue

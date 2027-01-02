@@ -21,7 +21,10 @@ from pathlib import Path
 from typing import Any
 
 _ID = re.compile(r"^[a-z0-9][a-z0-9_-]{0,63}$")
+TOOL_NAME_RE = re.compile(r"[A-Za-z0-9_.:-]{1,80}")
 _MAX_SQLITE_INT = (1 << 63) - 1
+_FTS_ESCAPE = "\ufdd0"
+_FTS_NUL = "\ufdd1"
 ROLES = frozenset({"user", "assistant", "tool", "system"})
 KINDS = frozenset({"decision", "file", "open", "note"})
 PREVIEW_LEN = 160
@@ -210,7 +213,10 @@ def _clean_title(value: object, *, label: str) -> str:
 
 def _is_busy(exc: sqlite3.Error) -> bool:
     # Extended result codes keep the primary SQLite code in the low byte.
-    return (getattr(exc, "sqlite_errorcode", 0) & 0xff) in (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED)
+    return (getattr(exc, "sqlite_errorcode", 0) & 0xFF) in (
+        sqlite3.SQLITE_BUSY,
+        sqlite3.SQLITE_LOCKED,
+    )
 
 
 class RecordStore:
@@ -269,10 +275,13 @@ class RecordStore:
         started_at: str | None = None,
         sections: list[dict[str, Any]] | None = None,
         replace: bool = False,
+        outline_limit: int = 0,
     ) -> dict[str, Any]:
         """Store one session. Returns its map."""
         session_id = check_id(session_id, label="session id")
         title = _clean_title(title, label="session")
+        if not 0 <= outline_limit <= OUTLINE_MAX:
+            raise RecordError("bad_page", f"outline_limit must be from 0 to {OUTLINE_MAX}.")
         project = project.strip() if isinstance(project, str) else ""
         host = host.strip() if isinstance(host, str) else ""
         parsed_turns = [_parse_turn(turn) for turn in turns]
@@ -282,8 +291,7 @@ class RecordStore:
         if len(ordinals) != len(set(ordinals)):
             raise RecordError("bad_turn", "Turn ordinals must be unique.")
         parsed_sections = [
-            _parse_section(section, index, ordinals)
-            for index, section in enumerate(sections or [])
+            _parse_section(section, index, ordinals) for index, section in enumerate(sections or [])
         ]
         slugs = [section["slug"] for section in parsed_sections]
         if len(slugs) != len(set(slugs)):
@@ -349,7 +357,7 @@ class RecordStore:
             )
             # A second connection after commit could see a different replacement
             # or report a busy failure for a write that already succeeded.
-            return self._session_map(connection, session_id, 0, 0)
+            return self._session_map(connection, session_id, 0, outline_limit)
 
     def add_section(
         self,
@@ -605,9 +613,10 @@ class RecordStore:
             FROM sessions s
         """
         parameters: list[Any] = []
-        if project is not None and project != "":
+        project_name = project.strip() if isinstance(project, str) else ""
+        if project_name:
             query += " WHERE s.project = ?"
-            parameters.append(project)
+            parameters.append(project_name)
         query += " ORDER BY s.filed_at DESC, s.id ASC LIMIT ? OFFSET ?"
         parameters.append(limit + 1)
         parameters.append(offset)
@@ -655,7 +664,8 @@ class RecordStore:
             raise RecordError("bad_page", f"limit must be from 1 to {FIND_MAX}.")
         _check_offset(offset)
         needle = _search_needle(query)
-        match = '"' + needle.replace('"', '""') + '"'
+        fts_needle = _encode_fts(needle)
+        match = '"' + fts_needle.replace('"', '""') + '"'
         project_name = project.strip() if isinstance(project, str) else ""
         self.initialize()
         statement = """
@@ -699,7 +709,12 @@ def _parse_turn(turn: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(turn, dict):
         raise RecordError("bad_turn", "Each turn must be an object.")
     ordinal = turn.get("ordinal")
-    if isinstance(ordinal, bool) or not isinstance(ordinal, int) or ordinal < 0 or ordinal > _MAX_SQLITE_INT:
+    if (
+        isinstance(ordinal, bool)
+        or not isinstance(ordinal, int)
+        or ordinal < 0
+        or ordinal > _MAX_SQLITE_INT
+    ):
         raise RecordError("bad_turn", "Each turn needs an ordinal integer >= 0.")
     role = turn.get("role")
     if role not in ROLES:
@@ -712,7 +727,7 @@ def _parse_turn(turn: dict[str, Any]) -> dict[str, Any]:
         raise RecordError("bad_turn", "A tool turn needs tool_name.")
     if role != "tool":
         tool_name = ""
-    if tool_name and not re.fullmatch(r"[A-Za-z0-9_.:-]{1,80}", tool_name):
+    if tool_name and TOOL_NAME_RE.fullmatch(tool_name) is None:
         raise RecordError(
             "bad_turn",
             "tool_name must be 1-80 characters: letters, digits, '_', '.', ':', or '-'.",
@@ -746,7 +761,12 @@ def _parse_section(
                 f"Section {slug} points at turn {source}, which is not in this session.",
             )
     given = section.get("position", position)
-    if isinstance(given, bool) or not isinstance(given, int) or given < 0 or given > _MAX_SQLITE_INT:
+    if (
+        isinstance(given, bool)
+        or not isinstance(given, int)
+        or given < 0
+        or given > _MAX_SQLITE_INT
+    ):
         raise RecordError("bad_section", "position must be an integer >= 0.")
     return {
         "slug": slug,
@@ -914,6 +934,14 @@ def _callback_text(
     return "\n".join([*_situating_lines(session, turn=turn, section=section), "---", body])
 
 
+def _encode_fts(text: str) -> str:
+    # SQLite FTS5 trigram tokenizers stop at embedded NUL bytes; escape NUL
+    # reversibly so trailing text and queries containing NUL stay searchable.
+    return text.replace(_FTS_ESCAPE, _FTS_ESCAPE + _FTS_ESCAPE).replace(
+        "\x00", _FTS_ESCAPE + _FTS_NUL
+    )
+
+
 def _search_text(
     session: sqlite3.Row | dict[str, Any],
     *,
@@ -935,7 +963,7 @@ def _search_text(
                 str(section["body"]),
             ]
         )
-    return "\n".join(parts).casefold()
+    return _encode_fts("\n".join(parts).casefold())
 
 
 def _search_needle(query: object) -> str:

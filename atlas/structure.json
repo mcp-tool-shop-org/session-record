@@ -9,11 +9,11 @@
       "externals": 0,
       "files": [
         {
-          "hash": "c378e909f01e3bd3788db7c6a09ea58fb5157bd54be436d7fe481b8e3bdc8eea",
+          "hash": "05744716205a45cdfab761ec826c6f61c293894ed21c3f8d08cf988160e7dd82",
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "9264bdf019a61129b98230f5968bc99591ec620236b1a90c6cf3ca825c53c8a8",
+          "hash": "716f59f526721d4bf776429b5f0ff82823f58791ab0bba249f4435621b368b01",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -179,6 +179,8 @@
           "path": "uv.lock"
         },
         {
+          "entry": "main",
+          "entryRule": 1,
           "exports": [
             "main"
           ],
@@ -186,20 +188,21 @@
             {
               "in": "_run",
               "kind": "raise",
-              "line": 21
+              "line": 22
             },
             {
               "in": "main",
               "kind": "raise",
-              "line": 32
+              "line": 44
             },
             {
               "kind": "raise",
-              "line": 40
+              "line": 52
             }
           ],
-          "hash": "de1584340da19c56f430afe8c6c3a9445a3ebcf567474958884765d27ca7830e",
-          "path": "verify.py"
+          "hash": "bf2e3d293aa7e7ec1a7e95e181eefcf181f459fe0c1b48b5231d31f6f74c2f19",
+          "path": "verify.py",
+          "sequences": []
         }
       ],
       "globs": [
@@ -267,7 +270,7 @@
             {
               "in": "_handoff",
               "kind": "raise",
-              "line": 107
+              "line": 109
             },
             {
               "in": "_flags",
@@ -310,7 +313,7 @@
               "line": 262
             }
           ],
-          "hash": "dd5849bdefefd32fe8e879d39cf568f61c3237c89a277e3c43abfe0425bd773c",
+          "hash": "6b872edaf12f2097e083e126df3bca667df39faa753a8409fadf84fcc346e80f",
           "importsFiles": [
             "src/session_record/__init__.py",
             "src/session_record/grok.py",
@@ -436,7 +439,7 @@
                 },
                 {
                   "branch": "not isinstance(loaded, list)",
-                  "line": 107,
+                  "line": 109,
                   "name": "RecordError",
                   "target": {
                     "file": "src/session_record/store.py"
@@ -468,7 +471,7 @@
                   "via": "_store"
                 },
                 {
-                  "line": 109,
+                  "line": 111,
                   "name": "file_grok_transcript",
                   "target": {
                     "file": "src/session_record/grok.py"
@@ -723,12 +726,7 @@
             {
               "in": "turns_from_grok_jsonl",
               "kind": "except",
-              "line": 63
-            },
-            {
-              "in": "turns_from_grok_jsonl",
-              "kind": "raise",
-              "line": 64
+              "line": 65
             },
             {
               "in": "turns_from_grok_jsonl",
@@ -738,60 +736,70 @@
             {
               "in": "turns_from_grok_jsonl",
               "kind": "raise",
-              "line": 81
+              "line": 68
+            },
+            {
+              "in": "turns_from_grok_jsonl",
+              "kind": "raise",
+              "line": 83
             },
             {
               "in": "_append_assistant",
               "kind": "raise",
-              "line": 97
+              "line": 99
             },
             {
               "in": "_append_assistant",
               "kind": "raise",
-              "line": 102
+              "line": 104
             },
             {
               "in": "_append_assistant",
               "kind": "raise",
-              "line": 105
+              "line": 107
             },
             {
               "in": "_append_assistant",
               "kind": "raise",
-              "line": 108
+              "line": 112
+            },
+            {
+              "in": "_append_assistant",
+              "kind": "raise",
+              "line": 115
             },
             {
               "in": "_append_tool_result",
               "kind": "raise",
-              "line": 124
+              "line": 134
             },
             {
               "in": "_append_tool_result",
               "kind": "raise",
-              "line": 133
+              "line": 145
             },
             {
               "in": "_call_text",
               "kind": "raise",
-              "line": 146
+              "line": 158
             },
             {
               "in": "_text_content",
               "kind": "raise",
-              "line": 155
+              "line": 167
             },
             {
               "in": "_text_content",
               "kind": "raise",
-              "line": 163
+              "line": 175
             },
             {
               "in": "_text_content",
               "kind": "raise",
-              "line": 168
+              "line": 182
             }
           ],
-          "hash": "88a70979d167a09653d8e4a121f5bb545cfaabf083afbd84c71b3d0107623545",
+          "hash": "bd946cbf31756f4d9760b1be0ec312f8f32d50684525498f877d4943829a2d46",
           "importsFiles": [
             "src/session_record/store.py"
           ],
@@ -807,21 +815,12 @@
                   }
                 },
                 {
-                  "line": 58,
+                  "line": 60,
                   "name": "splitlines",
                   "target": null,
                   "via": "turns_from_grok_jsonl"
                 },
                 {
-                  "line": 64,
-                  "name": "RecordError",
-                  "target": {
-                    "file": "src/session_record/store.py"
-                  },
-                  "via": "turns_from_grok_jsonl"
-                },
-                {
-                  "branch": "not isinstance(item, dict)",
                   "line": 66,
                   "name": "RecordError",
                   "target": {
@@ -830,8 +829,17 @@
                   "via": "turns_from_grok_jsonl"
                 },
                 {
+                  "branch": "not isinstance(item, dict)",
+                  "line": 68,
+                  "name": "RecordError",
+                  "target": {
+                    "file": "src/session_record/store.py"
+                  },
+                  "via": "turns_from_grok_jsonl"
+                },
+                {
                   "branch": "not isinstance(content, list)",
-                  "line": 155,
+                  "line": 167,
                   "name": "RecordError",
                   "target": {
                     "file": "src/session_record/store.py"
@@ -840,7 +848,7 @@
                 },
                 {
                   "branch": "not isinstance(block, dict)",
-                  "line": 163,
+                  "line": 175,
                   "name": "RecordError",
                   "over": "content",
                   "target": {
@@ -850,7 +858,7 @@
                 },
                 {
                   "branch": "not isinstance(text, str)",
-                  "line": 168,
+                  "line": 182,
                   "name": "RecordError",
                   "target": {
                     "file": "src/session_record/store.py"
@@ -858,7 +866,7 @@
                   "via": "_text_content"
                 },
                 {
-                  "line": 97,
+                  "line": 99,
                   "name": "RecordError",
                   "target": {
                     "file": "src/session_record/store.py"
@@ -867,7 +875,7 @@
                 },
                 {
                   "branch": "not isinstance(tool_calls, list)",
-                  "line": 102,
+                  "line": 104,
                   "name": "RecordError",
                   "target": {
                     "file": "src/session_record/store.py"
@@ -876,7 +884,7 @@
                 },
                 {
                   "branch": "not isinstance(call, dict)",
-                  "line": 105,
+                  "line": 107,
                   "name": "RecordError",
                   "over": "tool_calls",
                   "target": {
@@ -886,7 +894,7 @@
                 },
                 {
                   "branch": "not isinstance(name, str) or not name.strip()",
-                  "line": 108,
+                  "line": 112,
                   "name": "RecordError",
                   "target": {
                     "file": "src/session_record/store.py"
@@ -894,7 +902,24 @@
                   "via": "_append_assistant"
                 },
                 {
-                  "line": 146,
+                  "line": 114,
+                  "name": "fullmatch",
+                  "target": {
+                    "file": "src/session_record/store.py"
+                  },
+                  "via": "_append_assistant"
+                },
+                {
+                  "branch": "TOOL_NAME_RE.fullmatch(name) is None",
+                  "line": 115,
+                  "name": "RecordError",
+                  "target": {
+                    "file": "src/session_record/store.py"
+                  },
+                  "via": "_append_assistant"
+                },
+                {
+                  "line": 158,
                   "name": "RecordError",
                   "target": {
                     "file": "src/session_record/store.py"
@@ -903,7 +928,7 @@
                 },
                 {
                   "branch": "not isinstance(call_id, str) or call_id not in calls",
-                  "line": 124,
+                  "line": 134,
                   "name": "RecordError",
                   "target": {
                     "file": "src/session_record/store.py"
@@ -911,7 +936,7 @@
                   "via": "_append_tool_result"
                 },
                 {
-                  "line": 133,
+                  "line": 145,
                   "name": "RecordError",
                   "target": {
                     "file": "src/session_record/store.py"
@@ -924,12 +949,7 @@
                   "target": null
                 },
                 {
-                  "line": 51,
-                  "name": "session_map",
-                  "target": null
-                },
-                {
-                  "line": 51,
+                  "line": 50,
                   "name": "OUTLINE_MAX",
                   "passed": true,
                   "target": {
@@ -945,19 +965,11 @@
             {
               "calls": [
                 {
-                  "line": 58,
+                  "line": 60,
                   "name": "splitlines",
                   "target": null
                 },
                 {
-                  "line": 64,
-                  "name": "RecordError",
-                  "target": {
-                    "file": "src/session_record/store.py"
-                  }
-                },
-                {
-                  "branch": "not isinstance(item, dict)",
                   "line": 66,
                   "name": "RecordError",
                   "target": {
@@ -965,8 +977,16 @@
                   }
                 },
                 {
+                  "branch": "not isinstance(item, dict)",
+                  "line": 68,
+                  "name": "RecordError",
+                  "target": {
+                    "file": "src/session_record/store.py"
+                  }
+                },
+                {
                   "branch": "not isinstance(content, list)",
-                  "line": 155,
+                  "line": 167,
                   "name": "RecordError",
                   "target": {
                     "file": "src/session_record/store.py"
@@ -975,7 +995,7 @@
                 },
                 {
                   "branch": "not isinstance(block, dict)",
-                  "line": 163,
+                  "line": 175,
                   "name": "RecordError",
                   "over": "content",
                   "target": {
@@ -985,7 +1005,7 @@
                 },
                 {
                   "branch": "not isinstance(text, str)",
-                  "line": 168,
+                  "line": 182,
                   "name": "RecordError",
                   "target": {
                     "file": "src/session_record/store.py"
@@ -993,7 +1013,7 @@
                   "via": "_text_content"
                 },
                 {
-                  "line": 97,
+                  "line": 99,
                   "name": "RecordError",
                   "target": {
                     "file": "src/session_record/store.py"
@@ -1002,7 +1022,7 @@
                 },
                 {
                   "branch": "not isinstance(tool_calls, list)",
-                  "line": 102,
+                  "line": 104,
                   "name": "RecordError",
                   "target": {
                     "file": "src/session_record/store.py"
@@ -1011,7 +1031,7 @@
                 },
                 {
                   "branch": "not isinstance(call, dict)",
-                  "line": 105,
+                  "line": 107,
                   "name": "RecordError",
                   "over": "tool_calls",
                   "target": {
@@ -1021,7 +1041,7 @@
                 },
                 {
                   "branch": "not isinstance(name, str) or not name.strip()",
-                  "line": 108,
+                  "line": 112,
                   "name": "RecordError",
                   "target": {
                     "file": "src/session_record/store.py"
@@ -1029,7 +1049,24 @@
                   "via": "_append_assistant"
                 },
                 {
-                  "line": 146,
+                  "line": 114,
+                  "name": "fullmatch",
+                  "target": {
+                    "file": "src/session_record/store.py"
+                  },
+                  "via": "_append_assistant"
+                },
+                {
+                  "branch": "TOOL_NAME_RE.fullmatch(name) is None",
+                  "line": 115,
+                  "name": "RecordError",
+                  "target": {
+                    "file": "src/session_record/store.py"
+                  },
+                  "via": "_append_assistant"
+                },
+                {
+                  "line": 158,
                   "name": "RecordError",
                   "target": {
                     "file": "src/session_record/store.py"
@@ -1038,7 +1075,7 @@
                 },
                 {
                   "branch": "not isinstance(call_id, str) or call_id not in calls",
-                  "line": 124,
+                  "line": 134,
                   "name": "RecordError",
                   "target": {
                     "file": "src/session_record/store.py"
@@ -1046,7 +1083,7 @@
                   "via": "_append_tool_result"
                 },
                 {
-                  "line": 133,
+                  "line": 145,
                   "name": "RecordError",
                   "target": {
                     "file": "src/session_record/store.py"
@@ -1062,7 +1099,7 @@
             {
               "calls": [
                 {
-                  "line": 97,
+                  "line": 99,
                   "name": "RecordError",
                   "target": {
                     "file": "src/session_record/store.py"
@@ -1070,7 +1107,7 @@
                 },
                 {
                   "branch": "not isinstance(tool_calls, list)",
-                  "line": 102,
+                  "line": 104,
                   "name": "RecordError",
                   "target": {
                     "file": "src/session_record/store.py"
@@ -1078,7 +1115,7 @@
                 },
                 {
                   "branch": "not isinstance(call, dict)",
-                  "line": 105,
+                  "line": 107,
                   "name": "RecordError",
                   "over": "tool_calls",
                   "target": {
@@ -1087,14 +1124,29 @@
                 },
                 {
                   "branch": "not isinstance(name, str) or not name.strip()",
-                  "line": 108,
+                  "line": 112,
                   "name": "RecordError",
                   "target": {
                     "file": "src/session_record/store.py"
                   }
                 },
                 {
-                  "line": 146,
+                  "line": 114,
+                  "name": "fullmatch",
+                  "target": {
+                    "file": "src/session_record/store.py"
+                  }
+                },
+                {
+                  "branch": "TOOL_NAME_RE.fullmatch(name) is None",
+                  "line": 115,
+                  "name": "RecordError",
+                  "target": {
+                    "file": "src/session_record/store.py"
+                  }
+                },
+                {
+                  "line": 158,
                   "name": "RecordError",
                   "target": {
                     "file": "src/session_record/store.py"
@@ -1111,7 +1163,7 @@
               "calls": [
                 {
                   "branch": "not isinstance(call_id, str) or call_id not in calls",
-                  "line": 124,
+                  "line": 134,
                   "name": "RecordError",
                   "target": {
                     "file": "src/session_record/store.py"
@@ -1119,7 +1171,7 @@
                 },
                 {
                   "branch": "not isinstance(content, list)",
-                  "line": 155,
+                  "line": 167,
                   "name": "RecordError",
                   "target": {
                     "file": "src/session_record/store.py"
@@ -1128,7 +1180,7 @@
                 },
                 {
                   "branch": "not isinstance(block, dict)",
-                  "line": 163,
+                  "line": 175,
                   "name": "RecordError",
                   "over": "content",
                   "target": {
@@ -1138,7 +1190,7 @@
                 },
                 {
                   "branch": "not isinstance(text, str)",
-                  "line": 168,
+                  "line": 182,
                   "name": "RecordError",
                   "target": {
                     "file": "src/session_record/store.py"
@@ -1146,7 +1198,7 @@
                   "via": "_text_content"
                 },
                 {
-                  "line": 133,
+                  "line": 145,
                   "name": "RecordError",
                   "target": {
                     "file": "src/session_record/store.py"
@@ -1161,7 +1213,7 @@
             {
               "calls": [
                 {
-                  "line": 146,
+                  "line": 158,
                   "name": "RecordError",
                   "target": {
                     "file": "src/session_record/store.py"
@@ -1177,7 +1229,7 @@
               "calls": [
                 {
                   "branch": "not isinstance(content, list)",
-                  "line": 155,
+                  "line": 167,
                   "name": "RecordError",
                   "target": {
                     "file": "src/session_record/store.py"
@@ -1185,7 +1237,7 @@
                 },
                 {
                   "branch": "not isinstance(block, dict)",
-                  "line": 163,
+                  "line": 175,
                   "name": "RecordError",
                   "over": "content",
                   "target": {
@@ -1194,7 +1246,7 @@
                 },
                 {
                   "branch": "not isinstance(text, str)",
-                  "line": 168,
+                  "line": 182,
                   "name": "RecordError",
                   "target": {
                     "file": "src/session_record/store.py"
@@ -1455,32 +1507,27 @@
             {
               "in": "check_id",
               "kind": "raise",
-              "line": 139
+              "line": 142
             },
             {
               "in": "parse_address",
               "kind": "raise",
-              "line": 157
+              "line": 160
             },
             {
               "in": "parse_address",
               "kind": "raise",
-              "line": 178
+              "line": 181
             },
             {
               "in": "_clean_text",
               "kind": "raise",
-              "line": 196
+              "line": 199
             },
             {
               "in": "_clean_text",
               "kind": "raise",
-              "line": 198
-            },
-            {
-              "in": "_clean_title",
-              "kind": "raise",
-              "line": 204
+              "line": 201
             },
             {
               "in": "_clean_title",
@@ -1488,198 +1535,208 @@
               "line": 207
             },
             {
+              "in": "_clean_title",
+              "kind": "raise",
+              "line": 210
+            },
+            {
               "in": "_connect",
               "kind": "except",
-              "line": 232
+              "line": 238
             },
             {
               "in": "_connect",
               "kind": "raise",
-              "line": 234
+              "line": 240
             },
             {
               "in": "_connect",
               "kind": "raise",
-              "line": 235
+              "line": 241
             },
             {
               "in": "file_session",
               "kind": "raise",
-              "line": 280
+              "line": 284
             },
             {
               "in": "file_session",
               "kind": "raise",
-              "line": 283
+              "line": 289
             },
             {
               "in": "file_session",
               "kind": "raise",
-              "line": 290
+              "line": 292
             },
             {
               "in": "file_session",
               "kind": "raise",
-              "line": 301
+              "line": 298
+            },
+            {
+              "in": "file_session",
+              "kind": "raise",
+              "line": 309
             },
             {
               "in": "add_section",
               "kind": "raise",
-              "line": 376
+              "line": 384
             },
             {
               "in": "add_section",
               "kind": "raise",
-              "line": 410
+              "line": 418
             },
             {
               "in": "session_map",
               "kind": "raise",
-              "line": 439
+              "line": 447
             },
             {
               "in": "_session_map",
               "kind": "raise",
-              "line": 456
+              "line": 464
             },
             {
               "in": "_session_map",
               "kind": "raise",
-              "line": 493
+              "line": 501
             },
             {
               "in": "refer",
               "kind": "raise",
-              "line": 526
+              "line": 534
             },
             {
               "in": "refer",
               "kind": "raise",
-              "line": 542
+              "line": 550
             },
             {
               "in": "refer",
               "kind": "raise",
-              "line": 564
+              "line": 572
             },
             {
               "in": "list_sessions",
               "kind": "raise",
-              "line": 592
+              "line": 600
             },
             {
               "in": "list_sessions",
               "kind": "raise",
-              "line": 617
+              "line": 626
             },
             {
               "in": "find",
               "kind": "raise",
-              "line": 655
+              "line": 664
             },
             {
               "in": "find",
               "kind": "except",
-              "line": 682
+              "line": 692
             },
             {
               "in": "find",
               "kind": "raise",
-              "line": 684
+              "line": 694
             },
             {
               "in": "find",
               "kind": "raise",
-              "line": 685
+              "line": 695
             },
             {
               "in": "find",
               "kind": "raise",
-              "line": 687
+              "line": 697
             },
             {
               "in": "_parse_turn",
               "kind": "raise",
-              "line": 700
+              "line": 710
             },
             {
               "in": "_parse_turn",
               "kind": "raise",
-              "line": 703
+              "line": 718
             },
             {
               "in": "_parse_turn",
               "kind": "raise",
-              "line": 706
+              "line": 721
             },
             {
               "in": "_parse_turn",
               "kind": "raise",
-              "line": 709
+              "line": 724
             },
             {
               "in": "_parse_turn",
               "kind": "raise",
-              "line": 712
+              "line": 727
             },
             {
               "in": "_parse_turn",
               "kind": "raise",
-              "line": 716
+              "line": 731
             },
             {
               "in": "_parse_section",
               "kind": "raise",
-              "line": 734
+              "line": 749
             },
             {
               "in": "_parse_section",
               "kind": "raise",
-              "line": 738
+              "line": 753
             },
             {
               "in": "_parse_section",
               "kind": "raise",
-              "line": 742
+              "line": 757
             },
             {
               "in": "_parse_section",
               "kind": "raise",
-              "line": 744
+              "line": 759
             },
             {
               "in": "_parse_section",
               "kind": "raise",
-              "line": 750
+              "line": 770
             },
             {
               "in": "_check_offset",
               "kind": "raise",
-              "line": 793
+              "line": 813
             },
             {
               "in": "_page",
               "kind": "raise",
-              "line": 798
+              "line": 818
             },
             {
               "in": "_search_needle",
               "kind": "raise",
-              "line": 943
+              "line": 971
             },
             {
               "in": "_find_match",
               "kind": "raise",
-              "line": 963
+              "line": 991
             }
           ],
-          "hash": "1bfa6fcd5b54c1e241c5ed93ea334edf5d2047d205937d785e874489e0a45389",
+          "hash": "8f192657ee9fcb1e95503a3aabf53e24a5fc9601e8f44b7e0bac68cda66ad58d",
           "path": "src/session_record/store.py",
           "sequences": [
             {
               "calls": [
                 {
-                  "line": 840,
+                  "line": 860,
                   "name": "executemany",
                   "target": null
                 }
@@ -1692,12 +1749,12 @@
             {
               "calls": [
                 {
-                  "line": 850,
+                  "line": 870,
                   "name": "execute",
                   "target": null
                 },
                 {
-                  "line": 840,
+                  "line": 860,
                   "name": "executemany",
                   "target": null,
                   "via": "_write_callbacks"
@@ -1711,7 +1768,7 @@
             {
               "calls": [
                 {
-                  "line": 945,
+                  "line": 973,
                   "name": "casefold",
                   "target": null
                 }
@@ -1724,12 +1781,12 @@
             {
               "calls": [
                 {
-                  "line": 951,
+                  "line": 979,
                   "name": "execute",
                   "target": null
                 },
                 {
-                  "line": 974,
+                  "line": 1002,
                   "name": "splitlines",
                   "target": null,
                   "via": "_matching_line"
@@ -1743,7 +1800,7 @@
             {
               "calls": [
                 {
-                  "line": 974,
+                  "line": 1002,
                   "name": "splitlines",
                   "target": null
                 }
@@ -1808,6 +1865,7 @@
         },
         {
           "exports": [
+            "test_find_indexes_text_after_embedded_nul_and_literal_nul_queries",
             "test_find_pages_and_notices_a_missing_row",
             "test_find_preserves_literal_spacing_and_quotes",
             "test_find_rejects_a_short_query_and_a_bad_limit",
@@ -1816,7 +1874,7 @@
             "test_replace_and_add_section_keep_the_index_in_step",
             "test_version_one_rows_grow_callback_entries"
           ],
-          "hash": "8498abd4326edc662e5e016e3ba798f2001e0f16fe1e16b33241c646d2729c68",
+          "hash": "28e25928b6a99a7deaf6cc4221ab58c7a74b609bd504cf7dd27e3d53794924a2",
           "importsFiles": [
             "src/session_record/store.py"
           ],
@@ -1840,7 +1898,7 @@
             "test_serve_starts_the_mcp_transport",
             "test_tools_return_errors_as_data"
           ],
-          "hash": "7de35e83b33a768e349b9821fae610c90dfa0852234dad5e1ed26a5377a16c09",
+          "hash": "333635829b029e4e25bc412ba1844f81d5f97764c604cbf063814b752ae9c333",
           "importOrder": [
             "src/session_record/__main__.py",
             "src/session_record/server.py",
@@ -1883,7 +1941,7 @@
             "test_parser_rejects_a_bad_line",
             "test_parser_shapes"
           ],
-          "hash": "e8c0db53ff082907f9456e9a1fcc8ce64550a2f40f00623e9bde8c81bbc183ff",
+          "hash": "da95d8cb429e6733a1dd463dc57e921ea51f6d184f7af43ae82ba28f07f50152",
           "importOrder": [
             "src/session_record/grok.py",
             "src/session_record/store.py",
@@ -1904,7 +1962,9 @@
           "exports": [
             "test_add_section_after_filing",
             "test_bad_address_names_the_three_forms",
+            "test_file_session_rejects_invalid_outline_limit",
             "test_list_is_newest_first_and_can_filter_by_project",
+            "test_list_sessions_trims_project_filter",
             "test_map_is_addresses_and_refer_returns_the_turn",
             "test_mcp_tools_file_and_refer",
             "test_outline_page_is_short_and_does_not_carry_the_body",
@@ -1912,7 +1972,7 @@
             "test_section_must_point_at_a_real_turn",
             "test_sessions_do_not_share_turns"
           ],
-          "hash": "4693de9699c140d7eca612f31c04688a3b15d50670a63403c70c7a2eeb4b3e3f",
+          "hash": "6af26bdc7ae79af53d5e3e24192650958ff9e23ff1ba9d87c981cf2abb5ca1bd",
           "importOrder": [
             "src/session_record/store.py",
             "src/session_record/__init__.py",
@@ -1954,7 +2014,7 @@
             "test_writer_reservation_precedes_session_and_position_reads",
             "workspace"
           ],
-          "hash": "246e83bc556005e3fdf43acb46ace9601986c028be1473f70ee85e9045af602d",
+          "hash": "0568f5b5f2d5d56b053228d7cc600391d68209a9f00f5397a237a5d9f8d94451",
           "importOrder": [
             "src/session_record/__init__.py",
             "src/session_record/server.py",
@@ -2012,6 +2072,14 @@
           "programs": [
             "uv"
           ],
+          "step": "Check formatting"
+        },
+        {
+          "dir": "",
+          "job": "test",
+          "programs": [
+            "uv"
+          ],
           "step": "Audit installed packages"
         },
         {
@@ -2021,6 +2089,14 @@
             "uv"
           ],
           "step": "Run tests"
+        },
+        {
+          "dir": "",
+          "job": "test",
+          "programs": [
+            "uv"
+          ],
+          "step": "Build wheel and smoke CLI"
         },
         {
           "dir": "",
@@ -2090,6 +2166,16 @@
       "pushes": false,
       "reach": [
         {
+          "boundary": "root",
+          "depth": 0,
+          "files": 1
+        },
+        {
+          "boundary": "src",
+          "depth": 0,
+          "files": 5
+        },
+        {
           "boundary": "tests",
           "depth": 0,
           "files": 8
@@ -2102,19 +2188,16 @@
             "from": "tests/test_fuzz_corpus.py"
           },
           "files": 1
-        },
-        {
-          "boundary": "src",
-          "depth": 1,
-          "enters": {
-            "file": "src/session_record/__init__.py",
-            "from": "tests/test_annotations.py"
-          },
-          "files": 5
         }
       ],
       "readers": [],
       "runs": [
+        {
+          "job": "test",
+          "path": "src/session_record/__main__.py",
+          "runKind": "executes",
+          "via": "verify.py"
+        },
         {
           "directory": true,
           "job": "test",
@@ -2122,9 +2205,14 @@
           "path": "tests/",
           "runKind": "executes",
           "via": "pytest pyproject.toml"
+        },
+        {
+          "job": "test",
+          "path": "verify.py",
+          "runKind": "executes"
         }
       ],
-      "runsCount": 1,
+      "runsCount": 3,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -2146,6 +2234,17 @@
           "junit": true,
           "runner": "pytest",
           "step": "Run tests"
+        },
+        {
+          "config": "pyproject.toml",
+          "coverage": true,
+          "files": 8,
+          "job": "test",
+          "runner": "pytest",
+          "step": "Build wheel and smoke CLI",
+          "through": [
+            "verify.py"
+          ]
         }
       ],
       "triggers": [
@@ -2170,6 +2269,15 @@
         }
       ],
       "unresolvedChecks": [
+        {
+          "job": "test",
+          "manifest": "pyproject.toml",
+          "requires": ">=3.11",
+          "rule": "D1-python",
+          "step": "Build wheel and smoke CLI",
+          "tool": "python pytest",
+          "why": "no setup-python step before it"
+        },
         {
           "job": "test",
           "manifest": "pyproject.toml",
@@ -2340,7 +2448,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "df4a525d60470735c03bbc7673cfae583459c8c9",
+    "commit": "a524293d645e520c37f3bcdf98ce87148d8611e1",
     "tracked": 29
   },
   "landings": [
